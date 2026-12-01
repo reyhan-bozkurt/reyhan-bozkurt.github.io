@@ -6,26 +6,27 @@
 <title>Reyhan Bozkurt</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
 <style>
-/* VOICE occasion, academic and calm: a personal research page for PhD committees and collaborators
-   IDEA an Iznik tile panel crossed with a spatial econometrics map: provinces as hexagonal tiles
-   PICTURE a large hex lattice whose colour clusters like a Moran's I hot-spot map, Konya marked
-   COLOUR white ground, Iznik cobalt #1b3a8c dominant, turquoise #1f9e9a support, coral red #d6453d accent
-   TYPE Instrument Sans for headings, Newsreader for reading text
-   LAYOUT laptop: name across the top, tile map full width beneath; phone: name, map, links stacked */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1430);--ink:light-dark(#0f1830,#eef1f8);--mute:light-dark(#4a5470,#a9b3cc);--cob:light-dark(#1b3a8c,#7f9cf0);--cobf:#1b3a8c;--tq:light-dark(#1f9e9a,#3cc7c1);--red:light-dark(#d6453d,#ff7a6e);--line:light-dark(#dfe3ee,#24305a);--soft:light-dark(#f1f4fb,#111d42)}
+/* VOICE formal and calm, an academic home page read by PhD committees
+   IDEA a university route map: degrees as stations on one line, the PhD as the next stop
+   PICTURE a full-width line of stations from 2009 to the PhD, the last one open and dashed
+   COLOUR white ground, ink black, university crimson #8c1d2f, one slate grey
+   TYPE Source Serif 4 for headings, Newsreader for reading, Instrument Sans for labels
+   LAYOUT laptop: name and lede, then the route across the full width; phone: route turns vertical */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101217);--ink:light-dark(#16181d,#eceef2);--mute:light-dark(#555b66,#a3aab6);--cob:light-dark(#8c1d2f,#ff9aa8);--cobf:#8c1d2f;--tq:light-dark(#6b7382,#8d96a6);--red:light-dark(#8c1d2f,#ff9aa8);--line:light-dark(#e3e4e8,#262a33);--soft:light-dark(#f5f5f3,#171a21)}
 :root[data-theme=light]{color-scheme:light}
 :root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:110px;scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Newsreader",Georgia,serif;overflow-x:clip}
-h1,h2,h3,nav,.sans,.langs{font-family:"Instrument Sans",system-ui,sans-serif}
+nav,.sans,.langs{font-family:"Instrument Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:"Source Serif 4",Georgia,serif}
 a{color:var(--cob);text-underline-offset:3px}
 a:focus-visible,button:focus-visible{outline:2px solid var(--red);outline-offset:3px;border-radius:6px}
 .band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
-header.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header.top{border-top:4px solid var(--cobf);position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 header.top .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 20px;padding:8px max(5vw,16px)}
 .mark{font-weight:700;font-size:17px;color:var(--ink);text-decoration:none;letter-spacing:-.01em;margin-right:auto}
 nav{display:flex;gap:2px;overflow-x:auto;font-size:15px}
@@ -36,20 +37,15 @@ nav a:hover{color:var(--ink);background:var(--soft)}
 .langs button:hover{color:var(--ink)}
 .langs button[aria-pressed=true]{background:var(--cobf);color:#fff}
 .hero{padding-bottom:0}
-.hero h1{font-size:clamp(44px,7vw,84px);line-height:1.02;letter-spacing:-.03em;margin:0 0 14px;font-weight:700}
+.hero h1{font-size:clamp(42px,6.5vw,76px);line-height:1.02;letter-spacing:-.02em;margin:0 0 14px;font-weight:700}
+.hero .wrap{border-bottom:1px solid var(--line);padding-bottom:28px}
 .lede{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px 48px;align-items:end}
 .lede p{margin:0;font-size:20px;line-height:1.5;max-width:36em}
 .ids{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
 .chip{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--cob);font:600 15px "Instrument Sans",sans-serif;text-decoration:none;color:var(--cob);white-space:nowrap}
 .chip.solid{background:var(--cobf);color:#fff;border-color:var(--cobf)}
 .chip:hover{background:var(--soft)}
-.chip.solid:hover{background:#142d6e}
-.mapband{background:var(--cobf);color:#fff;margin-top:clamp(24px,3vw,40px)}
-.fig{position:relative;min-height:clamp(260px,34vw,420px)}
-.fig>svg{position:absolute;inset:0;width:100%;height:100%}
-.cap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;font:14px/1.4 "Instrument Sans",sans-serif;color:#cfd8f5;margin-top:10px}
-.key{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.key i{display:inline-block;width:14px;height:14px;border-radius:3px}
+.chip.solid:hover{background:#6e1524}
 h2{font-size:clamp(30px,3.6vw,44px);line-height:1.05;letter-spacing:-.02em;margin:0 0 20px;font-weight:700;text-wrap:balance}
 h3{font-size:19px;line-height:1.3;margin:0 0 6px;font-weight:600;letter-spacing:-.01em}
 .two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 56px}
@@ -71,18 +67,54 @@ h3{font-size:19px;line-height:1.3;margin:0 0 6px;font-weight:600;letter-spacing:
 .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:18px 32px}
 .skills h3{font-size:16px;color:var(--cob)}
 .skills p{margin:0;font-size:16px}
-.contact{background:var(--cobf);color:#fff}
+.mapband{padding-top:clamp(24px,3vw,40px)}
+.maphead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 32px;margin-bottom:10px}
+.maphead h2{font-size:clamp(24px,2.6vw,32px);margin:0}
+.maphead p{margin:0;color:var(--mute);font-size:16px;max-width:40em}
+.map{position:relative;width:100%;aspect-ratio:360/134;min-height:180px}
+.map svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.map text{font:600 14px "Instrument Sans",sans-serif;fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.pulse{animation:pl 2.4s ease-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pl{0%{transform:scale(.6);opacity:.9}100%{transform:scale(2.2);opacity:0}}
+.places{list-style:none;margin:18px 0 0;padding:16px 0 0;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:14px 24px}
+.places li{display:grid;grid-template-columns:14px minmax(0,1fr);column-gap:10px;align-content:start}
+.places i{width:12px;height:12px;border-radius:50%;background:var(--cobf);margin-top:6px}
+.places li.home i{background:var(--ink)}
+.places li.next i{background:var(--bg);border:3px solid var(--cob)}
+.places b{font:600 17px/1.3 "Source Serif 4",Georgia,serif}
+.places span{grid-column:2;font:14px/1.4 "Instrument Sans",sans-serif;color:var(--mute)}
+.journey{background:var(--soft)}
+.jtop{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px 56px;align-items:start;margin-bottom:32px}
+.jtop p{margin:0 0 14px;max-width:38em}
+.facts{display:grid;gap:12px}
+.facts div{display:flex;align-items:baseline;gap:14px;padding:14px 18px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
+.facts b{font:700 clamp(28px,3vw,38px)/1 "Instrument Sans",sans-serif;color:var(--red);min-width:2.3em;white-space:nowrap}
+.facts span{font:15px/1.35 "Instrument Sans",sans-serif;color:var(--mute)}
+.path{list-style:none;margin:0;padding:0 0 0 6px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:0 32px;counter-reset:s}
+.path li{position:relative;display:block;padding:14px 0 18px 24px;border-left:3px dotted var(--tq)}
+.path li::before{content:"";position:absolute;left:-9px;top:18px;width:15px;height:15px;border-radius:50%;background:var(--tq);box-shadow:0 0 0 4px var(--soft)}
+.path li:nth-child(odd)::before{background:var(--red)}
+.path li.next{border-left-style:dashed}
+.path li.next::before{background:transparent;border:3px solid var(--cob)}
+.path .yr{display:block;font:700 16px "Instrument Sans",sans-serif;color:var(--cob);margin-bottom:2px}
+.path h3{font-size:17px;margin:0 0 2px}
+.path p{margin:0;color:var(--mute);font-size:15px}
+.open{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px;margin-top:32px;padding:22px 26px;border-radius:16px;background:var(--bg);border:2px solid var(--red)}
+.open h3{font-size:20px}
+.open p{margin:0;max-width:42em;font-size:16px}
+@media(max-width:860px){.jtop{grid-template-columns:minmax(0,1fr)}}
+.contact{background:#16181d;color:#fff}
 .contact h2{color:#fff}
 .contact p{max-width:36em;margin:0 0 22px;color:#dfe6fb;font-size:19px}
 .contact .chip{border-color:#fff;color:#fff}
-.contact .chip.solid{background:#fff;color:var(--cobf)}
+.contact .chip.solid{background:#fff;color:#16181d}
 .contact .chip:hover{background:rgba(255,255,255,.12)}
-.contact .chip.solid:hover{background:#e4eaff}
+.contact .chip.solid:hover{background:#ececec}
 .addr{font:15px "Instrument Sans",sans-serif;color:#cfd8f5;margin-top:16px;overflow-wrap:anywhere}
 footer{font:14px "Instrument Sans",sans-serif;color:var(--mute);padding:20px max(5vw,16px)}
 @media(max-width:860px){.lede{grid-template-columns:minmax(0,1fr)}.ids{justify-content:flex-start}.two{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.list li{grid-template-columns:minmax(0,1fr)}.lede p{font-size:18px}nav{order:3;width:100%}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.fig *{animation:none!important}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pulse{animation:none!important}}
 </style>
 </head>
 <body>
@@ -111,10 +143,7 @@ footer{font:14px "Instrument Sans",sans-serif;color:var(--mute);padding:20px max
   </div>
 </div></section>
 
-<section class="band mapband" aria-label="Map"><div class="wrap">
-  <div class="fig" id="fig"><svg id="map" role="img" aria-label="Hexagonal tile map, Konya"></svg></div>
-  <div class="cap"><span id="mapcap"></span><span class="key"><i style="background:#d6453d"></i><span id="hi"></span><i style="background:#3cc7c1;margin-left:10px"></i><span id="lo"></span></span></div>
-</div></section>
+<section class="band mapband" aria-label="Map"><div class="wrap"><div class="maphead"><h2 id="mh"></h2><p id="mp"></p></div><div class="map" id="mapbox"><svg id="map" role="img" aria-label="World map"></svg></div><ol class="places" id="places"></ol></div></section>
 
 <div id="content"></div>
 </main>
@@ -124,9 +153,9 @@ footer{font:14px "Instrument Sans",sans-serif;color:var(--mute);padding:20px max
 {
 const RG='https://www.researchgate.net/profile/Reyhan-Bozkurt',ORCID='https://orcid.org/0000-0003-0313-0225',LI='https://www.linkedin.com/in/reyhan-bozkurt-candidate-of-phd-b40ab341',MAIL='ryhn_bzkrt42@hotmail.com';
 const L={
-en:{nav:['About','Research','Publications','Training','Experience','Contact'],email:'Email',
+en:{nav:['About','Research','Publications','Training','Experience','Journey','Contact'],jr:{"h": "A lifelong student", "p": ["My path has not been a straight line. I studied economics, then law, worked in Italy, ran marketing and export desks in manufacturing, and came back to the university with more questions than I left with. Every turn taught me a new language, a new field or a new method, and each one is part of the economist I am becoming.", "I share this route openly because I hope it shows women and young people that there is no single right age or order for learning. You can begin again, change field and still find your place in research."], "facts": [["2009", "first day at university"], ["4", "degree programmes"], ["5", "countries where I studied, worked or presented"]], "steps": [["2009", "Economics, Karamanoğlu Mehmetbey University", "The start: first lectures in statistics and econometrics."], ["2012", "Erasmus semester in Budapest", "First time studying abroad, in a new language and a new city."], ["2012–13", "Internships at public institutions", "Central Bank, Borsa İstanbul, Capital Markets Board and ICTA."], ["2016–18", "A second field: Justice", "An associate degree in law, alongside work."], ["2021–22", "Data analysis in Italy", "Dashboards, KPIs and project analysis at Extramus, Cosenza."], ["2021–25", "Industry", "Marketing, e-commerce and foreign trade in manufacturing firms."], ["2024", "Back to the university", "MSc in Economics at Necmettin Erbakan University, first conference papers."], ["2025", "Choosing academia", "Left the private sector; AI and machine learning at the Data Analysis School."], ["2026", "Barcelona and beyond", "UB summer school on ML and AI for economists, COST research networks, a new degree in AI-assisted coding."], ["Next", "PhD in Economics", "Regional innovation and the economics of AI."]], "cardH": "Thinking about a master's or a PhD?", "cardP": "If you are a woman or a young person wondering where to start, write to me. I have helped friends plan their master's applications step by step, and I am happy to share what I have learned along the way.", "cardB": "Write to me"},email:'Email',
 lede:'Economist working on how universities shape regional innovation in Turkey, using spatial econometrics, and on the economics of artificial intelligence and automation. MSc candidate in Economics at Necmettin Erbakan University, Konya.',
-mapcap:'Provinces as tiles: how innovation clusters across space is the question at the heart of my thesis. Illustrative pattern, not thesis results.',hi:'High cluster',lo:'Low cluster',
+mh:"Learning across borders",mp:"Every place taught me something: a language, a method, a way of seeing. The map keeps growing.",pl:[["Türkiye", "Türkiye", "Karaman, Konya, Ankara, İstanbul, Erzurum. BA and MSc in Economics, a Justice degree, internships."], ["Budapest", "Budapest, Hungary", "Erasmus semester, 2012."], ["Cosenza", "Cosenza, Italy", "Data analysis at Extramus, 2021–22."], ["Uzbekistan", "Uzbekistan", "SIRCON congress, paper presented in English, 2025."], ["Barcelona", "Barcelona, Spain", "UB summer school 2026, and the next stop: a PhD."]],
 aboutH:'About',about:['I studied economics at Karamanoğlu Mehmetbey University and spent a semester as an Erasmus student in Budapest. After internships at the Central Bank of the Republic of Türkiye, Borsa İstanbul and the Capital Markets Board, I worked for several years in data analysis, marketing and foreign trade, in Italy and in Turkish manufacturing. In 2025 I left the private sector to commit fully to an academic career, and I am now completing my master\'s thesis in Economics under the supervision of Prof. Dr. Birol Mercan.','My work asks where innovation happens and why. Using province-level patent data and spatial econometric models, I study how universities contribute to regional innovation systems across Turkey\'s 81 provinces. Alongside this, I apply machine learning methods to microdata and I am building a research agenda on artificial intelligence, automation and structural transformation, which I plan to pursue in a PhD in Economics.','I care about academia being open to people whose paths are not linear, and I hope my own route encourages other women and young researchers to take that step.'],
 intH:'Research interests',ints:['Regional innovation systems','Spatial econometrics','Economics of AI','Automation and structural transformation','Development economics','Market structures','Public economics','Machine learning for economics'],
 resH:'Current research',cards:[
@@ -146,9 +175,9 @@ volH:'Volunteering',vol:[['2023–now','Education volunteer, TEGV','Learning sup
 skH:'Skills',sk:[['Methods','Spatial econometrics (Moran\'s I, SDM), panel data, quantile regression, classification with imbalanced data, interpretable ML, GIS-based spatial analysis, text analysis (BERT).'],['Software','Stata, R, EViews, Python (pandas, NumPy).'],['Languages','Turkish (native), English (professional working proficiency), Italian (elementary), Hungarian (elementary).'],['References','Available on request.']],
 cH:'Get in touch',cP:'I welcome conversations about PhD opportunities, research collaboration on regional innovation or AI, and predoctoral positions.',mail:'Email me',loc:'Konya, Turkey'},
 
-tr:{nav:['Hakkımda','Araştırma','Yayınlar','Eğitimler','Deneyim','İletişim'],email:'E-posta',
+tr:{nav:['Hakkımda','Araştırma','Yayınlar','Eğitimler','Deneyim','Yolculuk','İletişim'],jr:{"h": "Ömür boyu öğrenci", "p": ["Yolum düz bir çizgi olmadı. İktisat okudum, sonra hukuk; İtalya'da çalıştım, imalat sektöründe pazarlama ve ihracat masalarını yönettim ve üniversiteye ayrıldığımdan daha fazla soruyla geri döndüm. Her dönemeç bana yeni bir dil, yeni bir alan ya da yeni bir yöntem öğretti ve her biri olmakta olduğum iktisatçının bir parçası.", "Bu yolu açıkça paylaşıyorum, çünkü kadınlara ve gençlere öğrenmenin tek bir doğru yaşı ya da sırası olmadığını göstermesini umuyorum. Yeniden başlayabilir, alan değiştirebilir ve yine de araştırmada kendi yerinizi bulabilirsiniz."], "facts": [["2009", "üniversitedeki ilk gün"], ["4", "diploma programı"], ["5", "okuduğum, çalıştığım ya da sunum yaptığım ülke"]], "steps": [["2009", "İktisat, Karamanoğlu Mehmetbey Üniversitesi", "Başlangıç: istatistik ve ekonometriyle ilk tanışma."], ["2012", "Budapeşte'de Erasmus dönemi", "Yurt dışında ilk öğrenim deneyimi; yeni bir dil, yeni bir şehir."], ["2012-13", "Kamu kurumlarında stajlar", "Merkez Bankası, Borsa İstanbul, Sermaye Piyasası Kurulu ve BTK."], ["2016-18", "İkinci bir alan: Adalet", "Çalışırken hukuk alanında ön lisans."], ["2021-22", "İtalya'da veri analizi", "Extramus'ta (Cosenza) yönetim panoları, KPI'lar ve proje analizleri."], ["2021-25", "Sektör", "İmalat firmalarında pazarlama, e-ticaret ve dış ticaret."], ["2024", "Üniversiteye dönüş", "Necmettin Erbakan Üniversitesi'nde İktisat yüksek lisansı, ilk kongre bildirileri."], ["2025", "Akademiyi seçmek", "Özel sektörden ayrıldım; Veri Analizi Okulu'nda yapay zekâ ve makine öğrenmesi."], ["2026", "Barselona ve ötesi", "UB'de iktisatçılar için makine öğrenmesi yaz okulu, COST araştırma ağları, yapay zekâ destekli programlamada yeni bir ön lisans."], ["Sırada", "İktisat doktorası", "Bölgesel inovasyon ve yapay zekâ ekonomisi."]], "cardH": "Yüksek lisans ya da doktora mı düşünüyorsun?", "cardP": "Nereden başlayacağını merak eden bir kadın ya da gençsen bana yaz. Arkadaşlarımın yüksek lisans başvurularını adım adım planlamalarına yardım ettim; bu yolda öğrendiklerimi paylaşmaktan memnuniyet duyarım.", "cardB": "Bana yaz"},email:'E-posta',
 lede:'Türkiye\'de üniversitelerin bölgesel inovasyonu nasıl şekillendirdiğini mekânsal ekonometri yöntemleriyle inceleyen, yapay zekâ ve otomasyonun ekonomisi üzerine çalışan bir iktisatçıyım. Necmettin Erbakan Üniversitesi (Konya) İktisat yüksek lisans öğrencisiyim.',
-mapcap:'İller birer çini gibi: inovasyonun mekânda nasıl kümelendiği tezimin temel sorusu. Temsili desendir, tez sonucu değildir.',hi:'Yüksek küme',lo:'Düşük küme',
+mh:"Sınır tanımayan öğrenme",mp:"Her yer bana bir şey öğretti: bir dil, bir yöntem, bir bakış açısı. Harita büyümeye devam ediyor.",pl:[["Türkiye", "Türkiye", "Karaman, Konya, Ankara, İstanbul, Erzurum. İktisat lisans ve yüksek lisans, Adalet ön lisans, stajlar."], ["Budapeşte", "Budapeşte, Macaristan", "Erasmus dönemi, 2012."], ["Cosenza", "Cosenza, İtalya", "Extramus'ta veri analizi, 2021-22."], ["Özbekistan", "Özbekistan", "SIRCON kongresi, İngilizce bildiri sunumu, 2025."], ["Barselona", "Barselona, İspanya", "UB yaz okulu 2026 ve bir sonraki durak: doktora."]],
 aboutH:'Hakkımda',about:['Karamanoğlu Mehmetbey Üniversitesi\'nde iktisat okudum ve bir dönemi Erasmus öğrencisi olarak Budapeşte\'de geçirdim. Türkiye Cumhuriyet Merkez Bankası, Borsa İstanbul ve Sermaye Piyasası Kurulu\'ndaki stajlarımın ardından, İtalya\'da ve Türk imalat sektöründe veri analizi, pazarlama ve dış ticaret alanlarında birkaç yıl çalıştım. 2025\'te özel sektörden ayrılarak kendimi tamamen akademik kariyere adadım ve şu anda Prof. Dr. Birol Mercan danışmanlığında İktisat yüksek lisans tezimi tamamlıyorum.','Çalışmalarım inovasyonun nerede ve neden ortaya çıktığını sorguluyor. İl düzeyindeki patent verileri ve mekânsal ekonometrik modellerle, üniversitelerin Türkiye\'nin 81 ilindeki bölgesel inovasyon sistemlerine katkısını inceliyorum. Bunun yanında mikro verilere makine öğrenmesi yöntemleri uyguluyor, İktisat doktorasında sürdürmeyi planladığım yapay zekâ, otomasyon ve yapısal dönüşüm üzerine bir araştırma gündemi oluşturuyorum.','Akademinin, yolu düz bir çizgide ilerlememiş insanlara da açık olmasını önemsiyorum ve kendi yolumun başka kadınlara ve genç araştırmacılara bu adımı atmaları için cesaret vermesini umuyorum.'],
 intH:'Araştırma ilgi alanları',ints:['Bölgesel inovasyon sistemleri','Mekânsal ekonometri','Yapay zekâ ekonomisi','Otomasyon ve yapısal dönüşüm','Kalkınma ekonomisi','Piyasa yapıları','Kamu ekonomisi','İktisatta makine öğrenmesi'],
 resH:'Güncel çalışmalar',cards:[
@@ -168,9 +197,9 @@ volH:'Gönüllülük',vol:[['2023-devam','Eğitim gönüllüsü, TEGV','Çocukla
 skH:'Beceriler',sk:[['Yöntemler','Mekânsal ekonometri (Moran\'s I, SDM), panel veri, kantil regresyon, dengesiz veride sınıflandırma, yorumlanabilir makine öğrenmesi, CBS (GIS) ile mekânsal analiz, metin analizi (BERT).'],['Yazılım','Stata, R, EViews, Python (pandas, NumPy).'],['Diller','Türkçe (ana dil), İngilizce (profesyonel çalışma düzeyi), İtalyanca (başlangıç), Macarca (başlangıç).'],['Referanslar','İstek üzerine paylaşılır.']],
 cH:'İletişim',cP:'Doktora fırsatları, bölgesel inovasyon ya da yapay zekâ üzerine araştırma işbirlikleri ve doktora öncesi araştırma pozisyonları hakkında görüşmeye açığım.',mail:'E-posta gönder',loc:'Konya, Türkiye'},
 
-es:{nav:['Sobre mí','Investigación','Publicaciones','Formación','Experiencia','Contacto'],email:'Correo',
+es:{nav:['Sobre mí','Investigación','Publicaciones','Formación','Experiencia','Trayectoria','Contacto'],jr:{"h": "Estudiante de por vida", "p": ["Mi camino no ha sido una línea recta. Estudié Economía y después Derecho, trabajé en Italia, dirigí áreas de marketing y exportación en la industria y volví a la universidad con más preguntas de las que tenía al irme. Cada giro me enseñó un idioma, un campo o un método nuevo, y todos forman parte de la economista en la que me estoy convirtiendo.", "Comparto este recorrido abiertamente porque espero que muestre a mujeres y jóvenes que no hay una edad ni un orden correctos para aprender. Se puede volver a empezar, cambiar de campo y aun así encontrar un lugar en la investigación."], "facts": [["2009", "primer día en la universidad"], ["4", "programas de estudio"], ["5", "países donde estudié, trabajé o presenté"]], "steps": [["2009", "Economía, Universidad Karamanoğlu Mehmetbey", "El comienzo: primeras clases de estadística y econometría."], ["2012", "Semestre Erasmus en Budapest", "Primera experiencia de estudio en el extranjero, en otra lengua y otra ciudad."], ["2012-13", "Prácticas en instituciones públicas", "Banco Central, Borsa İstanbul, Consejo de Mercados de Capitales y la autoridad de telecomunicaciones."], ["2016-18", "Un segundo campo: Justicia", "Un grado asociado en Derecho, compaginado con el trabajo."], ["2021-22", "Análisis de datos en Italia", "Paneles, KPI y análisis de proyectos en Extramus, Cosenza."], ["2021-25", "Industria", "Marketing, comercio electrónico y comercio exterior en empresas manufactureras."], ["2024", "Vuelta a la universidad", "Máster en Economía en la Universidad Necmettin Erbakan y primeras comunicaciones en congresos."], ["2025", "Elegir la academia", "Dejé el sector privado; IA y aprendizaje automático en la Escuela de Análisis de Datos."], ["2026", "Barcelona y más allá", "Escuela de verano de la UB sobre ML e IA para economistas, redes COST y un nuevo grado en programación asistida por IA."], ["Próximo", "Doctorado en Economía", "Innovación regional y economía de la IA."]], "cardH": "¿Estás pensando en un máster o un doctorado?", "cardP": "Si eres mujer o joven y no sabes por dónde empezar, escríbeme. He ayudado a amigas a planificar paso a paso sus solicitudes de máster y comparto con gusto lo que he aprendido por el camino.", "cardB": "Escríbeme"},email:'Correo',
 lede:'Economista que estudia cómo las universidades impulsan la innovación regional en Turquía mediante econometría espacial, así como la economía de la inteligencia artificial y la automatización. Estudiante de máster en Economía en la Universidad Necmettin Erbakan, Konia.',
-mapcap:'Provincias como azulejos: cómo se agrupa la innovación en el espacio es la pregunta central de mi tesis. Patrón ilustrativo, no resultados de la tesis.',hi:'Clúster alto',lo:'Clúster bajo',
+mh:"Aprender sin fronteras",mp:"Cada lugar me enseñó algo: un idioma, un método, una forma de mirar. El mapa sigue creciendo.",pl:[["Turquía", "Turquía", "Karaman, Konia, Ankara, Estambul, Erzurum. Grado y máster en Economía, Justicia, prácticas."], ["Budapest", "Budapest, Hungría", "Semestre Erasmus, 2012."], ["Cosenza", "Cosenza, Italia", "Análisis de datos en Extramus, 2021-22."], ["Uzbekistán", "Uzbekistán", "Congreso SIRCON, comunicación en inglés, 2025."], ["Barcelona", "Barcelona, España", "Escuela de verano de la UB 2026 y la próxima parada: el doctorado."]],
 aboutH:'Sobre mí',about:['Estudié Economía en la Universidad Karamanoğlu Mehmetbey y pasé un semestre como estudiante Erasmus en Budapest. Tras realizar prácticas en el Banco Central de la República de Turquía, Borsa İstanbul y el Consejo de Mercados de Capitales, trabajé varios años en análisis de datos, marketing y comercio exterior, en Italia y en la industria manufacturera turca. En 2025 dejé el sector privado para dedicarme por completo a la carrera académica, y actualmente estoy terminando mi tesis de máster en Economía bajo la dirección del Prof. Dr. Birol Mercan.','Mi trabajo se pregunta dónde surge la innovación y por qué. Con datos de patentes a nivel provincial y modelos de econometría espacial, estudio cómo las universidades contribuyen a los sistemas regionales de innovación en las 81 provincias de Turquía. Además, aplico métodos de aprendizaje automático a microdatos y estoy construyendo una agenda de investigación sobre inteligencia artificial, automatización y transformación estructural, que quiero desarrollar en un doctorado en Economía.','Me importa que la academia esté abierta a personas cuyos caminos no son lineales, y espero que mi propio recorrido anime a otras mujeres y jóvenes investigadores a dar ese paso.'],
 intH:'Líneas de investigación',ints:['Sistemas regionales de innovación','Econometría espacial','Economía de la IA','Automatización y transformación estructural','Economía del desarrollo','Estructuras de mercado','Economía pública','Aprendizaje automático para la economía'],
 resH:'Investigación actual',cards:[
@@ -190,9 +219,9 @@ volH:'Voluntariado',vol:[['2023-actual','Voluntaria educativa, TEGV','Apoyo esco
 skH:'Competencias',sk:[['Métodos','Econometría espacial (I de Moran, SDM), datos de panel, regresión cuantílica, clasificación con datos desequilibrados, aprendizaje automático interpretable, análisis espacial con SIG, análisis de texto (BERT).'],['Software','Stata, R, EViews, Python (pandas, NumPy).'],['Idiomas','Turco (nativo), inglés (competencia profesional), italiano (nivel básico), húngaro (nivel básico).'],['Referencias','Disponibles a petición.']],
 cH:'Contacto',cP:'Estoy abierta a conversar sobre oportunidades de doctorado, colaboraciones de investigación en innovación regional o IA y puestos predoctorales.',mail:'Escríbeme',loc:'Konia, Turquía'},
 
-it:{nav:['Chi sono','Ricerca','Pubblicazioni','Formazione','Esperienza','Contatti'],email:'Email',
+it:{nav:['Chi sono','Ricerca','Pubblicazioni','Formazione','Esperienza','Percorso','Contatti'],jr:{"h": "Studentessa per tutta la vita", "p": ["Il mio percorso non è stato una linea retta. Ho studiato Economia e poi Giurisprudenza, ho lavorato in Italia, ho guidato marketing ed export nell'industria manifatturiera e sono tornata all'università con più domande di quante ne avessi alla partenza. Ogni svolta mi ha insegnato una lingua, un campo o un metodo nuovo, e ognuna fa parte dell'economista che sto diventando.", "Condivido apertamente questo percorso perché spero mostri a donne e giovani che non esiste un'età o un ordine giusto per imparare. Si può ricominciare, cambiare campo e trovare comunque il proprio posto nella ricerca."], "facts": [["2009", "primo giorno all'università"], ["4", "corsi di studio"], ["5", "paesi in cui ho studiato, lavorato o presentato"]], "steps": [["2009", "Economia, Università Karamanoğlu Mehmetbey", "L'inizio: le prime lezioni di statistica ed econometria."], ["2012", "Semestre Erasmus a Budapest", "Prima esperienza di studio all'estero, in una nuova lingua e una nuova città."], ["2012-13", "Tirocini in istituzioni pubbliche", "Banca Centrale, Borsa İstanbul, Consiglio dei Mercati dei Capitali e autorità delle telecomunicazioni."], ["2016-18", "Un secondo campo: Giustizia", "Un diploma associato in ambito giuridico, insieme al lavoro."], ["2021-22", "Analisi dei dati in Italia", "Dashboard, KPI e analisi di progetto presso Extramus, Cosenza."], ["2021-25", "Industria", "Marketing, e-commerce e commercio estero in aziende manifatturiere."], ["2024", "Ritorno all'università", "Laurea magistrale in Economia all'Università Necmettin Erbakan e primi contributi a convegni."], ["2025", "Scegliere l'accademia", "Ho lasciato il settore privato; IA e machine learning alla Scuola di Analisi dei Dati."], ["2026", "Barcellona e oltre", "Summer school UB su ML e IA per economisti, reti COST e un nuovo diploma in programmazione assistita dall'IA."], ["Prossimo", "Dottorato in Economia", "Innovazione regionale ed economia dell'IA."]], "cardH": "Stai pensando a una magistrale o a un dottorato?", "cardP": "Se sei una donna o un giovane e non sai da dove cominciare, scrivimi. Ho aiutato amiche a pianificare passo dopo passo le loro candidature alla magistrale e condivido volentieri quello che ho imparato lungo la strada.", "cardB": "Scrivimi"},email:'Email',
 lede:'Economista che studia come le università plasmano l\'innovazione regionale in Turchia con metodi di econometria spaziale, e l\'economia dell\'intelligenza artificiale e dell\'automazione. Studentessa di laurea magistrale in Economia presso l\'Università Necmettin Erbakan, Konya.',
-mapcap:'Le province come piastrelle: come l\'innovazione si raggruppa nello spazio è la domanda centrale della mia tesi. Schema illustrativo, non risultati della tesi.',hi:'Cluster alto',lo:'Cluster basso',
+mh:"Imparare senza confini",mp:"Ogni luogo mi ha insegnato qualcosa: una lingua, un metodo, un modo di guardare. La mappa continua a crescere.",pl:[["Turchia", "Turchia", "Karaman, Konya, Ankara, Istanbul, Erzurum. Laurea e magistrale in Economia, Giustizia, tirocini."], ["Budapest", "Budapest, Ungheria", "Semestre Erasmus, 2012."], ["Cosenza", "Cosenza, Italia", "Analisi dei dati presso Extramus, 2021-22."], ["Uzbekistan", "Uzbekistan", "Congresso SIRCON, relazione in inglese, 2025."], ["Barcellona", "Barcellona, Spagna", "Summer school UB 2026 e la prossima tappa: il dottorato."]],
 aboutH:'Chi sono',about:['Ho studiato Economia all\'Università Karamanoğlu Mehmetbey e ho trascorso un semestre come studentessa Erasmus a Budapest. Dopo tirocini presso la Banca Centrale della Repubblica di Turchia, Borsa İstanbul e il Consiglio dei Mercati dei Capitali, ho lavorato per diversi anni nell\'analisi dei dati, nel marketing e nel commercio estero, in Italia e nell\'industria manifatturiera turca. Nel 2025 ho lasciato il settore privato per dedicarmi interamente alla carriera accademica, e sto completando la mia tesi magistrale in Economia sotto la supervisione del Prof. Dr. Birol Mercan.','Il mio lavoro si chiede dove nasce l\'innovazione e perché. Con dati brevettuali a livello provinciale e modelli di econometria spaziale, studio come le università contribuiscono ai sistemi regionali di innovazione nelle 81 province della Turchia. Parallelamente applico metodi di machine learning ai microdati e sto costruendo un\'agenda di ricerca su intelligenza artificiale, automazione e trasformazione strutturale, che intendo sviluppare in un dottorato in Economia.','Tengo a un\'accademia aperta a chi ha percorsi non lineari, e spero che il mio cammino incoraggi altre donne e giovani ricercatori a fare questo passo.'],
 intH:'Interessi di ricerca',ints:['Sistemi regionali di innovazione','Econometria spaziale','Economia dell\'IA','Automazione e trasformazione strutturale','Economia dello sviluppo','Strutture di mercato','Economia pubblica','Machine learning per l\'economia'],
 resH:'Ricerca in corso',cards:[
@@ -212,16 +241,41 @@ volH:'Volontariato',vol:[['2023-oggi','Volontaria educativa, TEGV','Sostegno sco
 skH:'Competenze',sk:[['Metodi','Econometria spaziale (I di Moran, SDM), dati panel, regressione quantilica, classificazione con dati sbilanciati, machine learning interpretabile, analisi spaziale con GIS, analisi testuale (BERT).'],['Software','Stata, R, EViews, Python (pandas, NumPy).'],['Lingue','Turco (madrelingua), inglese (competenza professionale), italiano (livello elementare), ungherese (livello elementare).'],['Referenze','Disponibili su richiesta.']],
 cH:'Contatti',cP:'Sono felice di parlare di opportunità di dottorato, collaborazioni di ricerca su innovazione regionale o IA e posizioni predottorali.',mail:'Scrivimi',loc:'Konya, Turchia'}
 };
-const ids=['about','research','outputs','training','experience','contact'];
+const ids=['about','research','outputs','training','experience','journey','contact'];
 const e=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const list=a=>'<ul class="list">'+a.map(([w,h,p])=>`<li><span class="when">${e(w)}</span><div><h3>${e(h)}</h3>${p?`<p>${e(p)}</p>`:''}</div></li>`).join('')+'</ul>';
 const $=id=>document.getElementById(id);
+
+const DOTS="29,32-33,35-36,39-40,43-44,60-79,120-122,137,139-146,159-160|28-31,43,62-79,117-118,133-144|27-29,31-37,40-41,45-52,62-77,116-117,124-125,127-129,131-153,160-164|9-18,24,26,31-39,42-43,47-49,51-55,63-78,100-104,124-125,127-169,175|0-1,7-31,36-38,41-45,47-48,53-56,63-73,98-109,112,115-179|1-4,6-46,53-55,57-58,63-71,78,80-82,96-106,110-179|10-44,47,49,54-56,64-69,79-81,95-99,101-107,109-178|7-42,51-53,65-68,93-98,101-170,172-177|8-15,19-42,51-54,57,93-98,101,105-166,171-172|11-12,23-43,51-58,87,96-97,102-159,169-170|10,24-45,52-59,87,94,96,101-158,168-170|23,25-48,50-60,85-86,89,94-159,168-169|26-48,51-61,85,87-90,92-161,168|26,28-56,61,90-159,161|29-56,60-63,88-159|28-57,59,89-104,109-113,117-158|28-54,57,89-93,95,98-103,110-113,115-157,161-162|28-54,85-91,94,96-97,100-103,107,111-113,116-154,160|28-52,85-89,94,100,103-114,117-149,151-153,160|29-51,86-89,96-97,101,103-114,117-148,152-153|29-51,90-94,108-149,153-154,158-159|31-50,86-94,108-149,155-156|32-49,85-97,100-101,107-150,155|32,34-44,47-48,85-113,115-150|33-41,49,84-106,108-113,116-150|35-40,49,83-106,108-114,119-149|36-40,82-107,109-118,124-148,150|37-40,50,82-107,110-119,125-134,136-146|37-41,45,51-52,82-108,110-118,126-132,136-142|39-45,51,56,82-108,111-117,127-131,137-142,150|41,43-45,82-109,111-115,127-129,137,139-143,150|44-47,82-110,112-113,127-129,139-144,150-151|47,82-111,115,128-129,139,141-144,152|47,52-58,83-114,128-129,139,142,149,151|49,51-59,83-114,130,139,151-152|51-60,62,85-90,92-113,140,148,152|51-63,94-113,138,140-141,147-148|51-64,95-112,139-141,146-148|50-64,95-110,140-141,145-148|50-67,95-110,140-141,145-147,150,156,158-159|49-70,96-109,141-142,147,156-161,166|49-71,96-108,143,159-164,167|50-72,97-109,145-146,159-161,163,169|51-71,97-109,164|51-70,97-109,156,161|52-70,96-109,114,153,155-157,161|53-70,96-109,113-114,152-158,161-162|55-69,96-107,112-114,151-162|55-69,96-106,112-113,150-163|55-68,97-107,112-113,147-164|55-66,97-107,112-113,147-165|55-65,97-105,147-166|54-65,98-105,147-166|54-64,99-104,148-166|54-63,99-104,148-153,156-165|54-62,99-100,148-149,159-165|54-60,160-164|53-60,160-161,163,177-178|53-58,177|53-57,163,176|53-56,174-175|53-55,173-174|52-56|52-55|52-55,59-60|53-55|";
+const S=2,LAT0=76,ROWS=67;
+const PTS=[[33,38.6,6,22,'start'],[19.04,47.5,0,-14,'middle'],[16.25,39.3,-4,22,'end'],[64.6,41.4,0,-14,'middle'],[2.17,41.39,-12,5,'end']];
+const svg=$('map');let cur=null;
+const draw=()=>{
+  if(!cur)return;
+  const W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;
+  const px=lon=>(lon+180)/360*W,py=lat=>(LAT0+S/2-lat)/(ROWS*S)*H;
+  const r=Math.max(1,Math.min(W/180,H/ROWS)*0.34);
+  let o='<g fill="currentColor" style="color:light-dark(#cdd0d6,#363b47)">';
+  DOTS.split('|').forEach((row,j)=>{if(!row)return;const lat=LAT0-j*S;const y=py(lat).toFixed(1);row.split(',').forEach(run=>{const [a,b]=run.split('-').map(Number);for(let c=a;c<=(b??a);c++)o+=`<circle cx="${px(-180+c*S+S/2).toFixed(1)}" cy="${y}" r="${r.toFixed(2)}"/>`})});
+  o+='</g>';
+  const [hx,hy]=[px(PTS[0][0]),py(PTS[0][1])];
+  PTS.slice(1).forEach((p,i)=>{const x=px(p[0]),y=py(p[1]);const mx=(hx+x)/2,my=Math.min(hy,y)-Math.abs(hx-x)*0.35-10;
+    o+=`<path d="M${hx.toFixed(1)},${hy.toFixed(1)} Q${mx.toFixed(1)},${my.toFixed(1)} ${x.toFixed(1)},${y.toFixed(1)}" fill="none" stroke="var(--cob)" stroke-width="1.6" ${i===3?'stroke-dasharray="5 5"':''} opacity=".85"/>`});
+  const small=W<560;
+  PTS.forEach((p,i)=>{const x=px(p[0]),y=py(p[1]);
+    if(i===PTS.length-1)o+=`<circle class="pulse" cx="${x}" cy="${y}" r="7" fill="none" stroke="var(--cob)" stroke-width="2"/>`;
+    o+=`<circle cx="${x}" cy="${y}" r="${small?4:6}" fill="${i===0?'var(--ink)':'var(--cobf)'}" stroke="var(--bg)" stroke-width="2"/>`;
+    if(!small)o+=`<text x="${x+p[2]}" y="${y+p[3]}" text-anchor="${p[4]}">${e(cur.pl[i][0])}</text>`;
+  });
+  svg.innerHTML=o;
+};
+const mro=new ResizeObserver(draw);mro.observe($('mapbox'));
 const render=k=>{
   const t=L[k]||L.en;
   document.documentElement.lang=k;
   $('nav').innerHTML=t.nav.map((n,i)=>`<a href="#${ids[i]}">${e(n)}</a>`).join('');
   $('lede').textContent=t.lede;$('emailChip').textContent=t.email;
-  $('mapcap').textContent=t.mapcap;$('hi').textContent=t.hi;$('lo').textContent=t.lo;
+  $('mh').textContent=t.mh;$('mp').textContent=t.mp;$('places').innerHTML=t.pl.map((p,i)=>`<li class="${i===0?'home':i===t.pl.length-1?'next':''}"><i></i><b>${e(p[1])}</b><span>${e(p[2])}</span></li>`).join('');cur=t;draw();
   $('content').innerHTML=`
 <section class="band" id="about"><div class="wrap two"><div class="prose"><h2>${e(t.aboutH)}</h2>${t.about.map(p=>`<p>${e(p)}</p>`).join('')}</div>
 <div><h2>${e(t.intH)}</h2><ul class="tags">${t.ints.map(x=>`<li>${e(x)}</li>`).join('')}</ul></div></div></section>
@@ -230,6 +284,9 @@ const render=k=>{
 <section class="band alt" id="training"><div class="wrap two"><div><h2>${e(t.trH)}</h2>${list(t.tr)}<h2 class="gap">${e(t.certH)}</h2>${list(t.cert)}</div><div><h2>${e(t.netH)}</h2>${list(t.net)}<h2 class="gap">${e(t.eduH)}</h2>${list(t.edu)}</div></div></section>
 <section class="band" id="experience"><div class="wrap two"><div><h2>${e(t.rxH)}</h2>${list(t.rx)}</div><div><h2>${e(t.proH)}</h2>${list(t.pro)}</div></div></section>
 <section class="band alt"><div class="wrap two"><div><h2>${e(t.inH)}</h2>${list(t.ins)}</div><div><h2>${e(t.volH)}</h2>${list(t.vol)}<h2 class="gap">${e(t.skH)}</h2><div class="skills">${t.sk.map(([h,p])=>`<div><h3>${e(h)}</h3><p>${e(p)}</p></div>`).join('')}</div></div></div></section>
+<section class="band journey" id="journey"><div class="wrap"><div class="jtop"><div><h2>${e(t.jr.h)}</h2>${t.jr.p.map(p=>`<p>${e(p)}</p>`).join('')}</div><div class="facts">${t.jr.facts.map(([n,l])=>`<div><b>${e(n)}</b><span>${e(l)}</span></div>`).join('')}</div></div>
+<ol class="path">${t.jr.steps.map(([w,h,p],i)=>`<li class="${i===t.jr.steps.length-1?'next':''}"><span class="yr">${e(w)}</span><div><h3>${e(h)}</h3><p>${e(p)}</p></div></li>`).join('')}</ol>
+<div class="open"><div><h3>${e(t.jr.cardH)}</h3><p>${e(t.jr.cardP)}</p></div><a class="chip solid" href="mailto:${MAIL}">${e(t.jr.cardB)}</a></div></div></section>
 <section class="band contact" id="contact"><div class="wrap"><h2>${e(t.cH)}</h2><p>${e(t.cP)}</p>
 <div class="ids" style="justify-content:flex-start"><a class="chip solid" href="mailto:${MAIL}">${e(t.mail)}</a><a class="chip" href="${ORCID}">ORCID</a><a class="chip" href="${LI}">LinkedIn</a><a class="chip" href="${RG}">ResearchGate</a></div>
 <div class="addr">${MAIL} · ORCID 0000-0003-0313-0225 · ${e(t.loc)}</div></div></section>`;
@@ -241,45 +298,6 @@ try{const s=localStorage.getItem('rb-lang');if(s&&L[s])start=s;else{const n=(nav
 document.querySelectorAll('.langs button').forEach(b=>b.addEventListener('click',()=>render(b.dataset.l)));
 render(start);
 
-const s=$('map');
-let seed=42;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
-const inShape=(u,v)=>{
-  if(u<0.08&&v<0.35)return true;
-  const top=0.18+0.10*Math.sin(u*3.2)+(u>0.75?-0.05:0),bot=0.86-0.08*Math.cos(u*4)-(u<0.18?0.12:0);
-  return u>0.06&&u<0.98&&v>top&&v<bot;
-};
-const hot=[[0.43,0.62,0.10,1],[0.17,0.36,0.08,0.9],[0.30,0.48,0.07,0.6],[0.82,0.45,0.10,-0.9],[0.70,0.70,0.09,-0.7]];
-const col=z=>z>0.55?'#d6453d':z>0.2?'#e98a6f':z<-0.45?'#3cc7c1':z<-0.15?'#8fd9d3':'#e9eefb';
-const hex=(x,y,k)=>{let p='';for(let a=0;a<6;a++){const t=Math.PI/180*(60*a-30);p+=(x+k*Math.cos(t)).toFixed(1)+','+(y+k*Math.sin(t)).toFixed(1)+' '}return p};
-const draw=()=>{
-  const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
-  const cols=W<520?13:17,rows=7;
-  const r=Math.min(W/(cols*1.732+1),H/(rows*1.5+0.5))*0.98;
-  const hw=r*1.732,ox=(W-cols*hw-hw/2)/2,oy=(H-(rows*1.5+0.5)*r)/2+r;
-  seed=42;const pts=[];
-  for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){
-    const u=(i+0.5)/cols,v=(j+0.5)/rows;
-    if(!inShape(u,v))continue;
-    let z=(rnd()-0.5)*0.5;
-    for(const [hx,hy,w,a] of hot){const d=(u-hx)**2+(v-hy)**2;z+=a*Math.exp(-d/(2*w*w))}
-    pts.push({x:ox+i*hw+(j%2?hw/2:0),y:oy+j*r*1.5,z,u,v});
-  }
-  let konya=null,best=9,out='';
-  for(const p of pts){const d=(p.u-0.43)**2+(p.v-0.62)**2;if(d<best){best=d;konya=p}}
-  pts.forEach((p,n)=>{
-    out+=`<polygon points="${hex(p.x,p.y+r*0.12,r*0.9)}" fill="#0e2463" opacity=".55"/>`;
-    out+=`<polygon class="t" style="animation-delay:${(n*18)%900}ms" points="${hex(p.x,p.y,r*0.9)}" fill="${col(p.z)}"/>`;
-    out+=`<polygon points="${hex(p.x,p.y,r*0.62)}" fill="none" stroke="#ffffff" stroke-opacity=".35" stroke-width="1"/>`;
-  });
-  if(konya){
-    out+=`<polygon points="${hex(konya.x,konya.y,r*1.08)}" fill="none" stroke="#fff" stroke-width="3"/>`;
-    const ly=Math.min(konya.y+r*1.9,H-6);
-    out+=`<line x1="${konya.x}" y1="${konya.y+r*1.08}" x2="${konya.x}" y2="${ly-14}" stroke="#fff" stroke-width="1.5"/>`;
-    out+=`<text x="${konya.x}" y="${ly}" text-anchor="middle" font-family="Instrument Sans,sans-serif" font-weight="600" font-size="15" fill="#fff">Konya</text>`;
-  }
-  s.innerHTML='<style>.t{animation:pop .6s ease-out both}@keyframes pop{from{opacity:0}to{opacity:1}}</style>'+out;
-};
-const ro=new ResizeObserver(draw);ro.observe($('fig'));
 }
 </script>
 </body>
