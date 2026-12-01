@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reyhan Bozkurt</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, academic and calm: a personal research page for PhD committees and collaborators
+   IDEA an Iznik tile panel crossed with a spatial econometrics map: provinces as hexagonal tiles
+   PICTURE a large hex lattice whose colour clusters like a Moran's I hot-spot map, Konya marked
+   COLOUR white ground, Iznik cobalt #1b3a8c dominant, turquoise #1f9e9a support, coral red #d6453d accent
+   TYPE Instrument Sans for headings, Newsreader for reading text
+   LAYOUT laptop: name across the top, tile map full width beneath; phone: name, map, links stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1430);--ink:light-dark(#0f1830,#eef1f8);--mute:light-dark(#4a5470,#a9b3cc);--cob:light-dark(#1b3a8c,#7f9cf0);--cobf:#1b3a8c;--tq:light-dark(#1f9e9a,#3cc7c1);--red:light-dark(#d6453d,#ff7a6e);--line:light-dark(#dfe3ee,#24305a);--soft:light-dark(#f1f4fb,#111d42)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:110px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Newsreader",Georgia,serif;overflow-x:clip}
+h1,h2,h3,nav,.sans,.langs{font-family:"Instrument Sans",system-ui,sans-serif}
+a{color:var(--cob);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--red);outline-offset:3px;border-radius:6px}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 20px;padding:8px max(5vw,16px)}
+.mark{font-weight:700;font-size:17px;color:var(--ink);text-decoration:none;letter-spacing:-.01em;margin-right:auto}
+nav{display:flex;gap:2px;overflow-x:auto;font-size:15px}
+nav a{flex:none;color:var(--mute);text-decoration:none;padding:10px 10px;border-radius:8px}
+nav a:hover{color:var(--ink);background:var(--soft)}
+.langs{display:flex;gap:2px;padding:3px;border-radius:10px;background:var(--soft)}
+.langs button{min-width:44px;min-height:40px;border:0;border-radius:8px;background:transparent;color:var(--mute);font:600 14px "Instrument Sans",sans-serif;cursor:pointer}
+.langs button:hover{color:var(--ink)}
+.langs button[aria-pressed=true]{background:var(--cobf);color:#fff}
+.hero{padding-bottom:0}
+.hero h1{font-size:clamp(44px,7vw,84px);line-height:1.02;letter-spacing:-.03em;margin:0 0 14px;font-weight:700}
+.lede{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px 48px;align-items:end}
+.lede p{margin:0;font-size:20px;line-height:1.5;max-width:36em}
+.ids{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
+.chip{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:1.5px solid var(--cob);font:600 15px "Instrument Sans",sans-serif;text-decoration:none;color:var(--cob);white-space:nowrap}
+.chip.solid{background:var(--cobf);color:#fff;border-color:var(--cobf)}
+.chip:hover{background:var(--soft)}
+.chip.solid:hover{background:#142d6e}
+.mapband{background:var(--cobf);color:#fff;margin-top:clamp(24px,3vw,40px)}
+.fig{position:relative;min-height:clamp(260px,34vw,420px)}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.cap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;font:14px/1.4 "Instrument Sans",sans-serif;color:#cfd8f5;margin-top:10px}
+.key{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.key i{display:inline-block;width:14px;height:14px;border-radius:3px}
+h2{font-size:clamp(30px,3.6vw,44px);line-height:1.05;letter-spacing:-.02em;margin:0 0 20px;font-weight:700;text-wrap:balance}
+h3{font-size:19px;line-height:1.3;margin:0 0 6px;font-weight:600;letter-spacing:-.01em}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 56px}
+.prose p{margin:0 0 14px;max-width:38em}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 0;padding:0;list-style:none}
+.tags li{font:500 15px "Instrument Sans",sans-serif;padding:8px 14px;border-radius:8px;background:var(--soft);border-left:4px solid var(--tq)}
+.tags li:first-child{border-left-color:var(--red)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.card{background:var(--bg);border-radius:14px;padding:22px 22px 18px;display:flex;flex-direction:column;gap:6px}
+.card .k{font:600 14px "Instrument Sans",sans-serif;color:var(--tq)}
+.card p{margin:0;font-size:16px}
+.card .meta{font:14px/1.45 "Instrument Sans",sans-serif;color:var(--mute);margin-top:auto;padding-top:8px}
+.alt{background:var(--soft)}
+.list{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.list li{display:grid;grid-template-columns:9.5em minmax(0,1fr);gap:4px 24px;padding:16px 0;border-bottom:1px solid var(--line)}
+.list .when{font:600 15px "Instrument Sans",sans-serif;color:var(--cob)}
+.list p{margin:2px 0 0;color:var(--mute);font-size:16px}
+.gap{margin-top:36px}
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:18px 32px}
+.skills h3{font-size:16px;color:var(--cob)}
+.skills p{margin:0;font-size:16px}
+.contact{background:var(--cobf);color:#fff}
+.contact h2{color:#fff}
+.contact p{max-width:36em;margin:0 0 22px;color:#dfe6fb;font-size:19px}
+.contact .chip{border-color:#fff;color:#fff}
+.contact .chip.solid{background:#fff;color:var(--cobf)}
+.contact .chip:hover{background:rgba(255,255,255,.12)}
+.contact .chip.solid:hover{background:#e4eaff}
+.addr{font:15px "Instrument Sans",sans-serif;color:#cfd8f5;margin-top:16px;overflow-wrap:anywhere}
+footer{font:14px "Instrument Sans",sans-serif;color:var(--mute);padding:20px max(5vw,16px)}
+@media(max-width:860px){.lede{grid-template-columns:minmax(0,1fr)}.ids{justify-content:flex-start}.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.list li{grid-template-columns:minmax(0,1fr)}.lede p{font-size:18px}nav{order:3;width:100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.fig *{animation:none!important}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="mark" href="#top">Reyhan Bozkurt</a>
+  <nav id="nav" aria-label="Sections"></nav>
+  <div class="langs" role="group" aria-label="Language">
+    <button type="button" id="l-tr" data-l="tr" lang="tr">TR</button>
+    <button type="button" id="l-en" data-l="en" lang="en">EN</button>
+    <button type="button" id="l-es" data-l="es" lang="es">ES</button>
+    <button type="button" id="l-it" data-l="it" lang="it">IT</button>
+  </div>
+</div></header>
+
+<main id="top">
+<section class="band hero"><div class="wrap">
+  <h1>Reyhan Bozkurt</h1>
+  <div class="lede">
+    <p id="lede">Economist working on how universities shape regional innovation in Turkey, using spatial econometrics, and on the economics of artificial intelligence and automation.</p>
+    <div class="ids">
+      <a class="chip solid" href="https://orcid.org/0000-0003-0313-0225">ORCID</a>
+      <a class="chip" href="https://www.linkedin.com/in/reyhan-bozkurt-candidate-of-phd-b40ab341">LinkedIn</a>
+      <a class="chip" href="https://www.researchgate.net/profile/Reyhan-Bozkurt">ResearchGate</a>
+      <a class="chip" href="#contact" id="emailChip">Email</a>
+    </div>
+  </div>
+</div></section>
+
+<section class="band mapband" aria-label="Map"><div class="wrap">
+  <div class="fig" id="fig"><svg id="map" role="img" aria-label="Hexagonal tile map, Konya"></svg></div>
+  <div class="cap"><span id="mapcap"></span><span class="key"><i style="background:#d6453d"></i><span id="hi"></span><i style="background:#3cc7c1;margin-left:10px"></i><span id="lo"></span></span></div>
+</div></section>
+
+<div id="content"></div>
+</main>
+<footer><div class="wrap">© 2026 Reyhan Bozkurt</div></footer>
+
+<script>
+{
+const RG='https://www.researchgate.net/profile/Reyhan-Bozkurt',ORCID='https://orcid.org/0000-0003-0313-0225',LI='https://www.linkedin.com/in/reyhan-bozkurt-candidate-of-phd-b40ab341',MAIL='ryhn_bzkrt42@hotmail.com';
+const L={
+en:{nav:['About','Research','Publications','Training','Experience','Contact'],email:'Email',
+lede:'Economist working on how universities shape regional innovation in Turkey, using spatial econometrics, and on the economics of artificial intelligence and automation. MSc candidate in Economics at Necmettin Erbakan University, Konya.',
+mapcap:'Provinces as tiles: how innovation clusters across space is the question at the heart of my thesis. Illustrative pattern, not thesis results.',hi:'High cluster',lo:'Low cluster',
+aboutH:'About',about:['I studied economics at Karamanoğlu Mehmetbey University and spent a semester as an Erasmus student in Budapest. After internships at the Central Bank of the Republic of Türkiye, Borsa İstanbul and the Capital Markets Board, I worked for several years in data analysis, marketing and foreign trade, in Italy and in Turkish manufacturing. In 2025 I left the private sector to commit fully to an academic career, and I am now completing my master\'s thesis in Economics under the supervision of Prof. Dr. Birol Mercan.','My work asks where innovation happens and why. Using province-level patent data and spatial econometric models, I study how universities contribute to regional innovation systems across Turkey\'s 81 provinces. Alongside this, I apply machine learning methods to microdata and I am building a research agenda on artificial intelligence, automation and structural transformation, which I plan to pursue in a PhD in Economics.','I care about academia being open to people whose paths are not linear, and I hope my own route encourages other women and young researchers to take that step.'],
+intH:'Research interests',ints:['Regional innovation systems','Spatial econometrics','Economics of AI','Automation and structural transformation','Development economics','Market structures','Public economics','Machine learning for economics'],
+resH:'Current research',cards:[
+{k:'Master\'s thesis',h:'The role of universities in regional innovation systems in Turkey: a spatial analysis',p:'A province-level (NUTS 3) spatial analysis of patenting from 1995 to 2024 using TÜRKPATENT data. Spatial autocorrelation is tested with Moran\'s I and spillovers are estimated with a Spatial Durbin Model, in Stata. A single-authored working paper based on the thesis is in progress.',m:'Supervisor: Prof. Dr. Birol Mercan · Co-advisor: Lect. Deniz Göktaş · Completion expected early 2027'},
+{k:'Applied machine learning',h:'Determinants of complementary health insurance ownership in Turkey',p:'Compares logit, random forest and XGBoost classifiers on highly imbalanced household data from TGSS 2024. Presented at DATAMACLEA\'26 and accepted as a poster at the TGSS Symposium; a journal version is in preparation.',m:'With Lect. Deniz Göktaş · Poster, Istanbul, 19 December 2026'},
+{k:'Environmental macroeconomics',h:'Economic and digital transformation and CO₂ emissions in Middle Corridor countries',p:'Panel evidence for 2006 to 2024 using Driscoll-Kraay standard errors and method of moments quantile regression.',m:'With Merve Çelik and Hilal Öztürk · UMYOS 2026, Karaman'}],
+pubH:'Publications',pubs:[['Dec 2025','Does the balance-of-payments constraint hold for the Uzbek economy? An empirical analysis','Çelik, M., Göktaş, D. and Bozkurt, R. Book chapter in İpek Yolu ve Ötesi: Ekonomik Dinamikler ve Sürdürülebilirlik. Konya: NEU Press.'],['Dec 2024','An empirical analysis of the relationship between economic growth and human capital in the Turkic Republics: panel data (1995–2019)','Çelik, M. and Bozkurt, R. Book chapter in İpek Yolu ve Ötesi. Konya: Necmettin Erbakan University Press.']],
+preH:'Conference presentations',pres:[['Dec 2026','TGSS Symposium, Istanbul','Poster: determinants of complementary health insurance ownership, logit versus machine learning on imbalanced data.'],['Oct 2026','UMYOS 2026, Karaman','Economic and digital transformation and CO₂ emissions in Middle Corridor countries.'],['2026','DATAMACLEA\'26','Analysis of factors affecting the demand for complementary health insurance in Türkiye using machine learning techniques. 3rd International Data Analytics and Machine Learning Conference.'],['Oct 2025','SIRCON 2025, Uzbekistan','Does the balance-of-payments constraint hold for the Uzbek economy? International Silk Road Congress. Presented in English to an audience of about 70.'],['May 2024','SIRCON 2024','Economic growth and human capital in the Turkic Republics (1995–2019). International Silk Road Congress.']],
+trH:'Advanced training',tr:[['Jul 2026','Seeing Through the Algorithms: Machine Learning and AI for Economists','University of Barcelona School of Economics summer school, academic director Prof. Montserrat Guillén. 2 ECTS, Student Achievement Certificate.'],['2025–26','Data Analysis School (VAO)','Council of Higher Education (YÖK) and Marmara University Institute of Population and Social Research, with METU, ITU and Boğaziçi University. Artificial Intelligence and Machine Learning module (95/100); Computational Social Sciences module.'],['2026','Panel data econometrics','Training with Ozan Eruygur.']],
+certH:'Certificates',cert:[['Nov 2022','Foreign Trade','Middle East Technical University (METU).'],['Aug 2019','English language training, B1–B2 and C1–C2','İstanbul İşletme Enstitüsü.'],['Oct 2018','Human Resources Assistant','İstanbul İşletme Enstitüsü.']],
+netH:'Research networks',net:[['COST CA24167','HUMAN-IT','Disruptive Innovation and Exponential HRM: Crafting Next-Gen Employee Experience, Workplace, Job Market (2025–2029). Working Group 3: Social Transformations, Policy and the New Job Market.'],['COST CA25103','PHESPiC','Perspectives on Higher Education Student Populations in Cities. Working Group 3: Mobility, Employment and Student Careers. Working Group 5: Urban Governance and Planning for Students.']],
+eduH:'Education',edu:[['2024–now','MSc in Economics','Necmettin Erbakan University, Konya. GPA 3.43 / 4.00. Thesis supervised by Prof. Dr. Birol Mercan.'],['2026–now','Associate degree, AI-Assisted Coding','Anadolu University, Open Education Faculty.'],['2016–2018','Associate degree, Justice','Atatürk University, Erzurum.'],['2009–2013','BA in Economics','Karamanoğlu Mehmetbey University, Karaman.'],['Feb–May 2012','Erasmus study exchange','Kodolányi János University, Budapest, Hungary. GPA 4.50 / 5.00.']],
+rxH:'Research-related experience',rx:[['2025–2026','Erasmus+ KA171 mobility support','Necmettin Erbakan University, international mobility coordination.'],['2020–2022','Data Analyst and Executive Assistant, Extramus, Cosenza, Italy','Built management dashboards and KPIs, analysed web performance with Google Analytics and prepared profit and loss analyses of Erasmus projects. The internship was extended from two to eight months.'],['2021–2023','Academic department member, Young Economists Club','Prepared course content and took part in joint publication work with international academics.'],['2020–now','Economics journalism, VergiAlgı','Journalism training and economics-focused projects.']],
+proH:'Professional experience',pro:[['2025','Foreign Trade Specialist, Atlantis Arms','International sales, export documentation and customs.'],['2024–2025','Foreign Trade Specialist, Kitronic','International sales, export documentation and customs.'],['2022–2024','Executive Assistant to the General Manager and Marketing Manager, Dizayno Mobilya','Marketing strategy, e-commerce and publicly funded project applications (KOSGEB, Ministry of Trade).'],['2022','Recruitment support, Gi Group / Grafton Recruitment','']],
+inH:'Internships',ins:[['2019–2020','Karamanoğlu Mehmetbey University','Student assistant, student affairs and administrative records.'],['Apr–May 2013','Borsa İstanbul','Exchange operations, investment strategies and fund management.'],['Feb 2013','Capital Markets Board of Türkiye','Functions and supervision of capital markets.'],['Aug 2012','Central Bank of the Republic of Türkiye, Konya','Monetary policy, exchange rates, inflation and currency issuance.'],['Jul 2012','Information and Communication Technologies Authority','Complaint management and reporting in telecommunications.']],
+volH:'Volunteering',vol:[['2023–now','Education volunteer, TEGV','Learning support, literacy and cultural activities for children.'],['2026','Student staff, Konya Academic Publishing Summit (KAPS)','']],
+skH:'Skills',sk:[['Methods','Spatial econometrics (Moran\'s I, SDM), panel data, quantile regression, classification with imbalanced data, interpretable ML.'],['Software','Stata, R, EViews.'],['Languages','Turkish (native), English (professional working proficiency), Italian (elementary), Hungarian (elementary).'],['References','Available on request.']],
+cH:'Get in touch',cP:'I welcome conversations about PhD opportunities, research collaboration on regional innovation or AI, and predoctoral positions.',mail:'Email me',loc:'Konya, Turkey'},
+
+tr:{nav:['Hakkımda','Araştırma','Yayınlar','Eğitimler','Deneyim','İletişim'],email:'E-posta',
+lede:'Türkiye\'de üniversitelerin bölgesel inovasyonu nasıl şekillendirdiğini mekânsal ekonometri yöntemleriyle inceleyen, yapay zekâ ve otomasyonun ekonomisi üzerine çalışan bir iktisatçıyım. Necmettin Erbakan Üniversitesi (Konya) İktisat yüksek lisans öğrencisiyim.',
+mapcap:'İller birer çini gibi: inovasyonun mekânda nasıl kümelendiği tezimin temel sorusu. Temsili desendir, tez sonucu değildir.',hi:'Yüksek küme',lo:'Düşük küme',
+aboutH:'Hakkımda',about:['Karamanoğlu Mehmetbey Üniversitesi\'nde iktisat okudum ve bir dönemi Erasmus öğrencisi olarak Budapeşte\'de geçirdim. Türkiye Cumhuriyet Merkez Bankası, Borsa İstanbul ve Sermaye Piyasası Kurulu\'ndaki stajlarımın ardından, İtalya\'da ve Türk imalat sektöründe veri analizi, pazarlama ve dış ticaret alanlarında birkaç yıl çalıştım. 2025\'te özel sektörden ayrılarak kendimi tamamen akademik kariyere adadım ve şu anda Prof. Dr. Birol Mercan danışmanlığında İktisat yüksek lisans tezimi tamamlıyorum.','Çalışmalarım inovasyonun nerede ve neden ortaya çıktığını sorguluyor. İl düzeyindeki patent verileri ve mekânsal ekonometrik modellerle, üniversitelerin Türkiye\'nin 81 ilindeki bölgesel inovasyon sistemlerine katkısını inceliyorum. Bunun yanında mikro verilere makine öğrenmesi yöntemleri uyguluyor, İktisat doktorasında sürdürmeyi planladığım yapay zekâ, otomasyon ve yapısal dönüşüm üzerine bir araştırma gündemi oluşturuyorum.','Akademinin, yolu düz bir çizgide ilerlememiş insanlara da açık olmasını önemsiyorum ve kendi yolumun başka kadınlara ve genç araştırmacılara bu adımı atmaları için cesaret vermesini umuyorum.'],
+intH:'Araştırma ilgi alanları',ints:['Bölgesel inovasyon sistemleri','Mekânsal ekonometri','Yapay zekâ ekonomisi','Otomasyon ve yapısal dönüşüm','Kalkınma ekonomisi','Piyasa yapıları','Kamu ekonomisi','İktisatta makine öğrenmesi'],
+resH:'Güncel çalışmalar',cards:[
+{k:'Yüksek lisans tezi',h:'Türkiye\'de bölgesel inovasyon sistemlerinde üniversitelerin rolü: mekânsal bir analiz',p:'TÜRKPATENT verileriyle 1995-2024 dönemi için il düzeyinde (İBBS 3) mekânsal bir patent analizi. Mekânsal otokorelasyon Moran\'s I ile test ediliyor, yayılma etkileri Mekânsal Durbin Modeli ile Stata\'da tahmin ediliyor. Tezden türetilen tek yazarlı bir çalışma hazırlanıyor.',m:'Danışman: Prof. Dr. Birol Mercan · Eş danışman: Öğr. Gör. Deniz Göktaş · 2027 başında tamamlanması bekleniyor'},
+{k:'Uygulamalı makine öğrenmesi',h:'Türkiye\'de tamamlayıcı sağlık sigortası sahipliğinin belirleyicileri',p:'TGSS 2024 verisinin oldukça dengesiz hanehalkı gözlemleri üzerinde logit, rastgele orman ve XGBoost sınıflandırıcılarını karşılaştırıyor. DATAMACLEA\'26\'da sunuldu, TGSS Sempozyumu\'nda poster olarak kabul edildi; makale versiyonu hazırlanıyor.',m:'Öğr. Gör. Deniz Göktaş ile · Poster, İstanbul, 19 Aralık 2026'},
+{k:'Çevre makroekonomisi',h:'Orta Koridor ülkelerinde ekonomik ve dijital dönüşüm ile CO₂ emisyonları',p:'Driscoll-Kraay standart hataları ve momentler yöntemiyle kantil regresyon (MMQR) kullanılarak 2006-2024 dönemi için panel bulgular.',m:'Merve Çelik ve Hilal Öztürk ile · UMYOS 2026, Karaman'}],
+pubH:'Yayınlar',pubs:[['Ara 2025','Ödemeler Dengesi Kısıtı Özbekistan Ekonomisi için Geçerli mi? Ampirik Bir Analiz','Çelik, M., Göktaş, D. ve Bozkurt, R. İpek Yolu ve Ötesi: Ekonomik Dinamikler ve Sürdürülebilirlik içinde kitap bölümü. Konya: NEU Press.'],['Ara 2024','Türkî Cumhuriyetlerinin Ekonomik Büyüme ve Beşeri Sermaye İlişkisine Yönelik Ampirik Bir Analiz: Panel Veri (1995-2019)','Çelik, M. ve Bozkurt, R. İpek Yolu ve Ötesi içinde kitap bölümü. Konya: Necmettin Erbakan Üniversitesi Yayınları.']],
+preH:'Kongre sunumları',pres:[['Ara 2026','TGSS Sempozyumu, İstanbul','Poster: Türkiye\'de tamamlayıcı sağlık sigortası sahipliğinin belirleyicileri, dengesiz veride logit ve makine öğrenmesi karşılaştırması.'],['Eki 2026','UMYOS 2026, Karaman','Orta Koridor ülkelerinde ekonomik ve dijital dönüşüm ile CO₂ emisyonları.'],['2026','DATAMACLEA\'26','Türkiye\'de tamamlayıcı sağlık sigortası talebini etkileyen faktörlerin makine öğrenmesi teknikleriyle analizi. 3. Uluslararası Veri Analitiği ve Makine Öğrenmesi Konferansı.'],['Eki 2025','SIRCON 2025, Özbekistan','Ödemeler dengesi kısıtı Özbekistan ekonomisi için geçerli mi? Uluslararası İpek Yolu Kongresi. Yaklaşık 70 kişilik bir dinleyiciye İngilizce sunuldu.'],['May 2024','SIRCON 2024','Türkî Cumhuriyetlerinde ekonomik büyüme ve beşeri sermaye ilişkisi (1995-2019). Uluslararası İpek Yolu Kongresi.']],
+trH:'İleri eğitimler',tr:[['Tem 2026','Seeing Through the Algorithms: İktisatçılar için Makine Öğrenmesi ve Yapay Zekâ','Barselona Üniversitesi İktisat Okulu yaz okulu, akademik direktör Prof. Montserrat Guillén. 2 AKTS, Student Achievement Certificate.'],['2025-26','Veri Analizi Okulu (VAO)','YÖK ve Marmara Üniversitesi Nüfus ve Sosyal Araştırmalar Enstitüsü; ODTÜ, İTÜ ve Boğaziçi Üniversitesi katkılarıyla. Yapay Zekâ ve Makine Öğrenmesi modülü (95/100); Hesaplamalı Sosyal Bilimler modülü.'],['2026','Panel veri ekonometrisi','Ozan Eruygur ile eğitim.']],
+certH:'Sertifikalar',cert:[['Kas 2022','Dış Ticaret','Orta Doğu Teknik Üniversitesi (ODTÜ).'],['Ağu 2019','İngilizce eğitimi, B1-B2 ve C1-C2','İstanbul İşletme Enstitüsü.'],['Eki 2018','İnsan Kaynakları Asistanlığı','İstanbul İşletme Enstitüsü.']],
+netH:'Araştırma ağları',net:[['COST CA24167','HUMAN-IT','Disruptive Innovation and Exponential HRM: Crafting Next-Gen Employee Experience, Workplace, Job Market (2025-2029). 3. Çalışma Grubu: Toplumsal Dönüşümler, Politika ve Yeni İş Piyasası.'],['COST CA25103','PHESPiC','Kentlerde Yükseköğretim Öğrenci Nüfuslarına İlişkin Perspektifler. 3. Çalışma Grubu: Hareketlilik, İstihdam ve Öğrenci Kariyerleri. 5. Çalışma Grubu: Öğrenciler için Kentsel Yönetişim ve Planlama.']],
+eduH:'Eğitim',edu:[['2024-devam','İktisat Yüksek Lisans','Necmettin Erbakan Üniversitesi, Konya. Not ortalaması 3,43 / 4,00. Danışman: Prof. Dr. Birol Mercan.'],['2026-devam','Yapay Zekâ Destekli Programlama, ön lisans','Anadolu Üniversitesi Açıköğretim Fakültesi.'],['2016-2018','Adalet, ön lisans','Atatürk Üniversitesi, Erzurum.'],['2009-2013','İktisat Lisans','Karamanoğlu Mehmetbey Üniversitesi, Karaman.'],['Şub-May 2012','Erasmus öğrenim hareketliliği','Kodolányi János Üniversitesi, Budapeşte, Macaristan. Not ortalaması 4,50 / 5,00.']],
+rxH:'Araştırmayla ilişkili deneyim',rx:[['2025-2026','Erasmus+ KA171 hareketlilik desteği','Necmettin Erbakan Üniversitesi, uluslararası hareketlilik koordinasyonu.'],['2020-2022','Veri Analisti ve Yönetici Asistanı, Extramus, Cosenza, İtalya','Yönetim panoları ve KPI\'lar oluşturdum, Google Analytics ile web performansını analiz ettim, Erasmus projelerinin kâr-zarar analizlerini hazırladım. Staj iki aydan sekiz aya uzatıldı.'],['2021-2023','Akademi departmanı üyesi, Young Economists Club','Ders içerikleri hazırladım, uluslararası akademisyenlerle ortak yayın süreçlerinde yer aldım.'],['2020-devam','Ekonomi gazeteciliği, VergiAlgı','Gazetecilik eğitimi ve ekonomi odaklı projeler.']],
+proH:'Profesyonel deneyim',pro:[['2025','Dış Ticaret Uzmanı, Atlantis Arms','Uluslararası satış, ihracat belgeleri ve gümrük süreçleri.'],['2024-2025','Dış Ticaret Uzmanı, Kitronic','Uluslararası satış, ihracat belgeleri ve gümrük süreçleri.'],['2022-2024','Genel Müdür Asistanı ve Pazarlama Yöneticisi, Dizayno Mobilya','Pazarlama stratejisi, e-ticaret ve kamu destekli proje başvuruları (KOSGEB, Ticaret Bakanlığı).'],['2022','İşe alım desteği, Gi Group / Grafton Recruitment','']],
+inH:'Stajlar',ins:[['2019-2020','Karamanoğlu Mehmetbey Üniversitesi','Asistan öğrenci, öğrenci işleri ve idari belge yönetimi.'],['Nis-May 2013','Borsa İstanbul','Borsa işleyişi, yatırım stratejileri ve fon yönetimi.'],['Şub 2013','Sermaye Piyasası Kurulu','Sermaye piyasasının işlevleri ve denetim süreçleri.'],['Ağu 2012','Türkiye Cumhuriyet Merkez Bankası, Konya','Para politikası, döviz kuru, enflasyon ve para basım süreçleri.'],['Tem 2012','Bilgi Teknolojileri ve İletişim Kurumu','Telekomünikasyon sektöründe şikâyet yönetimi ve raporlama.']],
+volH:'Gönüllülük',vol:[['2023-devam','Eğitim gönüllüsü, TEGV','Çocuklara eğitim desteği, okuma-yazma ve sosyal-kültürel etkinlikler.'],['2026','Öğrenci görevli, Konya Akademik Yayıncılık Zirvesi (KAPS)','']],
+skH:'Beceriler',sk:[['Yöntemler','Mekânsal ekonometri (Moran\'s I, SDM), panel veri, kantil regresyon, dengesiz veride sınıflandırma, yorumlanabilir makine öğrenmesi.'],['Yazılım','Stata, R, EViews.'],['Diller','Türkçe (ana dil), İngilizce (profesyonel çalışma düzeyi), İtalyanca (başlangıç), Macarca (başlangıç).'],['Referanslar','İstek üzerine paylaşılır.']],
+cH:'İletişim',cP:'Doktora fırsatları, bölgesel inovasyon ya da yapay zekâ üzerine araştırma işbirlikleri ve doktora öncesi araştırma pozisyonları hakkında görüşmeye açığım.',mail:'E-posta gönder',loc:'Konya, Türkiye'},
+
+es:{nav:['Sobre mí','Investigación','Publicaciones','Formación','Experiencia','Contacto'],email:'Correo',
+lede:'Economista que estudia cómo las universidades impulsan la innovación regional en Turquía mediante econometría espacial, así como la economía de la inteligencia artificial y la automatización. Estudiante de máster en Economía en la Universidad Necmettin Erbakan, Konia.',
+mapcap:'Provincias como azulejos: cómo se agrupa la innovación en el espacio es la pregunta central de mi tesis. Patrón ilustrativo, no resultados de la tesis.',hi:'Clúster alto',lo:'Clúster bajo',
+aboutH:'Sobre mí',about:['Estudié Economía en la Universidad Karamanoğlu Mehmetbey y pasé un semestre como estudiante Erasmus en Budapest. Tras realizar prácticas en el Banco Central de la República de Turquía, Borsa İstanbul y el Consejo de Mercados de Capitales, trabajé varios años en análisis de datos, marketing y comercio exterior, en Italia y en la industria manufacturera turca. En 2025 dejé el sector privado para dedicarme por completo a la carrera académica, y actualmente estoy terminando mi tesis de máster en Economía bajo la dirección del Prof. Dr. Birol Mercan.','Mi trabajo se pregunta dónde surge la innovación y por qué. Con datos de patentes a nivel provincial y modelos de econometría espacial, estudio cómo las universidades contribuyen a los sistemas regionales de innovación en las 81 provincias de Turquía. Además, aplico métodos de aprendizaje automático a microdatos y estoy construyendo una agenda de investigación sobre inteligencia artificial, automatización y transformación estructural, que quiero desarrollar en un doctorado en Economía.','Me importa que la academia esté abierta a personas cuyos caminos no son lineales, y espero que mi propio recorrido anime a otras mujeres y jóvenes investigadores a dar ese paso.'],
+intH:'Líneas de investigación',ints:['Sistemas regionales de innovación','Econometría espacial','Economía de la IA','Automatización y transformación estructural','Economía del desarrollo','Estructuras de mercado','Economía pública','Aprendizaje automático para la economía'],
+resH:'Investigación actual',cards:[
+{k:'Tesis de máster',h:'El papel de las universidades en los sistemas regionales de innovación en Turquía: un análisis espacial',p:'Un análisis espacial de patentes a nivel provincial (NUTS 3) para 1995-2024 con datos de TÜRKPATENT. La autocorrelación espacial se contrasta con la I de Moran y los efectos de desbordamiento se estiman con un Modelo Espacial de Durbin, en Stata. Está en preparación un documento de trabajo de autoría única basado en la tesis.',m:'Director: Prof. Dr. Birol Mercan · Codirector: Deniz Göktaş · Finalización prevista a principios de 2027'},
+{k:'Aprendizaje automático aplicado',h:'Determinantes de la tenencia de seguro de salud complementario en Turquía',p:'Compara clasificadores logit, random forest y XGBoost con datos de hogares muy desequilibrados de la TGSS 2024. Presentado en DATAMACLEA\'26 y aceptado como póster en el Simposio TGSS; se prepara una versión para revista.',m:'Con Deniz Göktaş · Póster, Estambul, 19 de diciembre de 2026'},
+{k:'Macroeconomía ambiental',h:'Transformación económica y digital y emisiones de CO₂ en los países del Corredor Medio',p:'Evidencia de panel para 2006-2024 con errores estándar de Driscoll-Kraay y regresión cuantílica por el método de los momentos.',m:'Con Merve Çelik y Hilal Öztürk · UMYOS 2026, Karaman'}],
+pubH:'Publicaciones',pubs:[['dic 2025','¿Se cumple la restricción de balanza de pagos en la economía uzbeka? Un análisis empírico','Çelik, M., Göktaş, D. y Bozkurt, R. Capítulo en İpek Yolu ve Ötesi: Ekonomik Dinamikler ve Sürdürülebilirlik. Konia: NEU Press.'],['dic 2024','Un análisis empírico de la relación entre crecimiento económico y capital humano en las repúblicas túrquicas: datos de panel (1995-2019)','Çelik, M. y Bozkurt, R. Capítulo en İpek Yolu ve Ötesi. Konia: Editorial de la Universidad Necmettin Erbakan.']],
+preH:'Presentaciones en congresos',pres:[['dic 2026','Simposio TGSS, Estambul','Póster: determinantes del seguro de salud complementario, logit frente a aprendizaje automático con datos desequilibrados.'],['oct 2026','UMYOS 2026, Karaman','Transformación económica y digital y emisiones de CO₂ en los países del Corredor Medio.'],['2026','DATAMACLEA\'26','Análisis de los factores que afectan a la demanda de seguro de salud complementario en Turquía mediante técnicas de aprendizaje automático. 3.ª Conferencia Internacional de Analítica de Datos y Aprendizaje Automático.'],['oct 2025','SIRCON 2025, Uzbekistán','¿Se cumple la restricción de balanza de pagos en la economía uzbeka? Congreso Internacional de la Ruta de la Seda. Presentado en inglés ante unas 70 personas.'],['may 2024','SIRCON 2024','Crecimiento económico y capital humano en las repúblicas túrquicas (1995-2019). Congreso Internacional de la Ruta de la Seda.']],
+trH:'Formación avanzada',tr:[['jul 2026','Seeing Through the Algorithms: Machine Learning and AI for Economists','Escuela de verano de la Facultad de Economía de la Universitat de Barcelona, directora académica Prof. Montserrat Guillén. 2 ECTS, Student Achievement Certificate.'],['2025-26','Escuela de Análisis de Datos (VAO)','Consejo de Educación Superior (YÖK) e Instituto de Investigación Social y de Población de la Universidad de Mármara, con METU, ITU y la Universidad del Bósforo. Módulo de Inteligencia Artificial y Aprendizaje Automático (95/100); módulo de Ciencias Sociales Computacionales.'],['2026','Econometría de datos de panel','Formación con Ozan Eruygur.']],
+certH:'Certificados',cert:[['nov 2022','Comercio exterior','Universidad Técnica de Oriente Medio (METU).'],['ago 2019','Formación en inglés, B1-B2 y C1-C2','İstanbul İşletme Enstitüsü.'],['oct 2018','Asistente de Recursos Humanos','İstanbul İşletme Enstitüsü.']],
+netH:'Redes de investigación',net:[['COST CA24167','HUMAN-IT','Disruptive Innovation and Exponential HRM: Crafting Next-Gen Employee Experience, Workplace, Job Market (2025-2029). Grupo de Trabajo 3: Transformaciones sociales, políticas y el nuevo mercado laboral.'],['COST CA25103','PHESPiC','Perspectives on Higher Education Student Populations in Cities. Grupo de Trabajo 3: Movilidad, empleo y carreras estudiantiles. Grupo de Trabajo 5: Gobernanza y planificación urbana para estudiantes.']],
+eduH:'Formación académica',edu:[['2024-actual','Máster en Economía','Universidad Necmettin Erbakan, Konia. Nota media 3,43 / 4,00. Director de tesis: Prof. Dr. Birol Mercan.'],['2026-actual','Grado asociado, Programación asistida por IA','Universidad de Anadolu, Facultad de Educación Abierta.'],['2016-2018','Grado asociado, Justicia','Universidad Atatürk, Erzurum.'],['2009-2013','Grado en Economía','Universidad Karamanoğlu Mehmetbey, Karaman.'],['feb-may 2012','Intercambio Erasmus','Universidad Kodolányi János, Budapest, Hungría. Nota media 4,50 / 5,00.']],
+rxH:'Experiencia relacionada con la investigación',rx:[['2025-2026','Apoyo a la movilidad Erasmus+ KA171','Universidad Necmettin Erbakan, coordinación de movilidad internacional.'],['2020-2022','Analista de datos y asistente ejecutiva, Extramus, Cosenza, Italia','Paneles de gestión y KPI, análisis web con Google Analytics y análisis de pérdidas y ganancias de proyectos Erasmus. Las prácticas se ampliaron de dos a ocho meses.'],['2021-2023','Miembro del departamento académico, Young Economists Club','Preparación de contenidos docentes y publicaciones conjuntas con académicos internacionales.'],['2020-actual','Periodismo económico, VergiAlgı','Formación periodística y proyectos de temática económica.']],
+proH:'Experiencia profesional',pro:[['2025','Especialista en comercio exterior, Atlantis Arms','Ventas internacionales, documentación de exportación y aduanas.'],['2024-2025','Especialista en comercio exterior, Kitronic','Ventas internacionales, documentación de exportación y aduanas.'],['2022-2024','Asistente del Director General y responsable de marketing, Dizayno Mobilya','Estrategia de marketing, comercio electrónico y proyectos con financiación pública (KOSGEB, Ministerio de Comercio).'],['2022','Apoyo en selección de personal, Gi Group / Grafton Recruitment','']],
+inH:'Prácticas',ins:[['2019-2020','Universidad Karamanoğlu Mehmetbey','Estudiante asistente, asuntos estudiantiles y gestión documental.'],['abr-may 2013','Borsa İstanbul','Operativa bursátil, estrategias de inversión y gestión de fondos.'],['feb 2013','Consejo de Mercados de Capitales de Turquía','Funciones y supervisión de los mercados de capitales.'],['ago 2012','Banco Central de la República de Turquía, Konia','Política monetaria, tipos de cambio, inflación y emisión de moneda.'],['jul 2012','Autoridad de Tecnologías de la Información y la Comunicación','Gestión de reclamaciones e informes en telecomunicaciones.']],
+volH:'Voluntariado',vol:[['2023-actual','Voluntaria educativa, TEGV','Apoyo escolar, lectoescritura y actividades culturales para niños.'],['2026','Personal estudiantil, Konya Academic Publishing Summit (KAPS)','']],
+skH:'Competencias',sk:[['Métodos','Econometría espacial (I de Moran, SDM), datos de panel, regresión cuantílica, clasificación con datos desequilibrados, aprendizaje automático interpretable.'],['Software','Stata, R, EViews.'],['Idiomas','Turco (nativo), inglés (competencia profesional), italiano (nivel básico), húngaro (nivel básico).'],['Referencias','Disponibles a petición.']],
+cH:'Contacto',cP:'Estoy abierta a conversar sobre oportunidades de doctorado, colaboraciones de investigación en innovación regional o IA y puestos predoctorales.',mail:'Escríbeme',loc:'Konia, Turquía'},
+
+it:{nav:['Chi sono','Ricerca','Pubblicazioni','Formazione','Esperienza','Contatti'],email:'Email',
+lede:'Economista che studia come le università plasmano l\'innovazione regionale in Turchia con metodi di econometria spaziale, e l\'economia dell\'intelligenza artificiale e dell\'automazione. Studentessa di laurea magistrale in Economia presso l\'Università Necmettin Erbakan, Konya.',
+mapcap:'Le province come piastrelle: come l\'innovazione si raggruppa nello spazio è la domanda centrale della mia tesi. Schema illustrativo, non risultati della tesi.',hi:'Cluster alto',lo:'Cluster basso',
+aboutH:'Chi sono',about:['Ho studiato Economia all\'Università Karamanoğlu Mehmetbey e ho trascorso un semestre come studentessa Erasmus a Budapest. Dopo tirocini presso la Banca Centrale della Repubblica di Turchia, Borsa İstanbul e il Consiglio dei Mercati dei Capitali, ho lavorato per diversi anni nell\'analisi dei dati, nel marketing e nel commercio estero, in Italia e nell\'industria manifatturiera turca. Nel 2025 ho lasciato il settore privato per dedicarmi interamente alla carriera accademica, e sto completando la mia tesi magistrale in Economia sotto la supervisione del Prof. Dr. Birol Mercan.','Il mio lavoro si chiede dove nasce l\'innovazione e perché. Con dati brevettuali a livello provinciale e modelli di econometria spaziale, studio come le università contribuiscono ai sistemi regionali di innovazione nelle 81 province della Turchia. Parallelamente applico metodi di machine learning ai microdati e sto costruendo un\'agenda di ricerca su intelligenza artificiale, automazione e trasformazione strutturale, che intendo sviluppare in un dottorato in Economia.','Tengo a un\'accademia aperta a chi ha percorsi non lineari, e spero che il mio cammino incoraggi altre donne e giovani ricercatori a fare questo passo.'],
+intH:'Interessi di ricerca',ints:['Sistemi regionali di innovazione','Econometria spaziale','Economia dell\'IA','Automazione e trasformazione strutturale','Economia dello sviluppo','Strutture di mercato','Economia pubblica','Machine learning per l\'economia'],
+resH:'Ricerca in corso',cards:[
+{k:'Tesi magistrale',h:'Il ruolo delle università nei sistemi regionali di innovazione in Turchia: un\'analisi spaziale',p:'Un\'analisi spaziale dei brevetti a livello provinciale (NUTS 3) per il periodo 1995-2024 con dati TÜRKPATENT. L\'autocorrelazione spaziale è verificata con l\'indice I di Moran e gli effetti di spillover sono stimati con uno Spatial Durbin Model, in Stata. È in preparazione un working paper a firma singola tratto dalla tesi.',m:'Relatore: Prof. Dr. Birol Mercan · Correlatore: Deniz Göktaş · Completamento previsto all\'inizio del 2027'},
+{k:'Machine learning applicato',h:'Determinanti del possesso di un\'assicurazione sanitaria integrativa in Turchia',p:'Confronta classificatori logit, random forest e XGBoost su dati familiari fortemente sbilanciati della TGSS 2024. Presentato a DATAMACLEA\'26 e accettato come poster al Simposio TGSS; è in preparazione una versione per rivista.',m:'Con Deniz Göktaş · Poster, Istanbul, 19 dicembre 2026'},
+{k:'Macroeconomia ambientale',h:'Trasformazione economica e digitale ed emissioni di CO₂ nei paesi del Corridoio di Mezzo',p:'Evidenza panel per il periodo 2006-2024 con errori standard di Driscoll-Kraay e regressione quantilica con il metodo dei momenti.',m:'Con Merve Çelik e Hilal Öztürk · UMYOS 2026, Karaman'}],
+pubH:'Pubblicazioni',pubs:[['dic 2025','Il vincolo della bilancia dei pagamenti vale per l\'economia uzbeka? Un\'analisi empirica','Çelik, M., Göktaş, D. e Bozkurt, R. Capitolo in İpek Yolu ve Ötesi: Ekonomik Dinamikler ve Sürdürülebilirlik. Konya: NEU Press.'],['dic 2024','Un\'analisi empirica della relazione tra crescita economica e capitale umano nelle repubbliche turche: dati panel (1995-2019)','Çelik, M. e Bozkurt, R. Capitolo in İpek Yolu ve Ötesi. Konya: Casa editrice dell\'Università Necmettin Erbakan.']],
+preH:'Presentazioni a convegni',pres:[['dic 2026','Simposio TGSS, Istanbul','Poster: determinanti dell\'assicurazione sanitaria integrativa, logit e machine learning a confronto su dati sbilanciati.'],['ott 2026','UMYOS 2026, Karaman','Trasformazione economica e digitale ed emissioni di CO₂ nei paesi del Corridoio di Mezzo.'],['2026','DATAMACLEA\'26','Analisi dei fattori che influenzano la domanda di assicurazione sanitaria integrativa in Turchia con tecniche di machine learning. 3ª Conferenza Internazionale su Data Analytics e Machine Learning.'],['ott 2025','SIRCON 2025, Uzbekistan','Il vincolo della bilancia dei pagamenti vale per l\'economia uzbeka? Congresso Internazionale della Via della Seta. Presentato in inglese a circa 70 persone.'],['mag 2024','SIRCON 2024','Crescita economica e capitale umano nelle repubbliche turche (1995-2019). Congresso Internazionale della Via della Seta.']],
+trH:'Formazione avanzata',tr:[['lug 2026','Seeing Through the Algorithms: Machine Learning and AI for Economists','Summer school della School of Economics dell\'Università di Barcellona, direttrice accademica Prof.ssa Montserrat Guillén. 2 ECTS, Student Achievement Certificate.'],['2025-26','Scuola di Analisi dei Dati (VAO)','Consiglio dell\'Istruzione Superiore (YÖK) e Istituto di Ricerca Sociale e sulla Popolazione dell\'Università di Marmara, con METU, ITU e Università del Bosforo. Modulo di Intelligenza Artificiale e Machine Learning (95/100); modulo di Scienze Sociali Computazionali.'],['2026','Econometria dei dati panel','Formazione con Ozan Eruygur.']],
+certH:'Certificati',cert:[['nov 2022','Commercio estero','Middle East Technical University (METU).'],['ago 2019','Corso di inglese, B1-B2 e C1-C2','İstanbul İşletme Enstitüsü.'],['ott 2018','Assistente alle Risorse Umane','İstanbul İşletme Enstitüsü.']],
+netH:'Reti di ricerca',net:[['COST CA24167','HUMAN-IT','Disruptive Innovation and Exponential HRM: Crafting Next-Gen Employee Experience, Workplace, Job Market (2025-2029). Gruppo di lavoro 3: Trasformazioni sociali, politiche e il nuovo mercato del lavoro.'],['COST CA25103','PHESPiC','Perspectives on Higher Education Student Populations in Cities. Gruppo di lavoro 3: Mobilità, occupazione e carriere studentesche. Gruppo di lavoro 5: Governance urbana e pianificazione per gli studenti.']],
+eduH:'Istruzione',edu:[['2024-oggi','Laurea magistrale in Economia','Università Necmettin Erbakan, Konya. Media 3,43 / 4,00. Relatore: Prof. Dr. Birol Mercan.'],['2026-oggi','Diploma associato, Programmazione assistita dall\'IA','Università di Anadolu, Facoltà di Educazione Aperta.'],['2016-2018','Diploma associato, Giustizia','Università Atatürk, Erzurum.'],['2009-2013','Laurea triennale in Economia','Università Karamanoğlu Mehmetbey, Karaman.'],['feb-mag 2012','Mobilità Erasmus per studio','Università Kodolányi János, Budapest, Ungheria. Media 4,50 / 5,00.']],
+rxH:'Esperienza legata alla ricerca',rx:[['2025-2026','Supporto alla mobilità Erasmus+ KA171','Università Necmettin Erbakan, coordinamento della mobilità internazionale.'],['2020-2022','Data analyst e assistente di direzione, Extramus, Cosenza','Dashboard direzionali e KPI, analisi web con Google Analytics e analisi di conto economico dei progetti Erasmus. Il tirocinio è stato esteso da due a otto mesi.'],['2021-2023','Membro del dipartimento accademico, Young Economists Club','Preparazione di contenuti didattici e pubblicazioni congiunte con accademici internazionali.'],['2020-oggi','Giornalismo economico, VergiAlgı','Formazione giornalistica e progetti a tema economico.']],
+proH:'Esperienza professionale',pro:[['2025','Specialista commercio estero, Atlantis Arms','Vendite internazionali, documentazione di export e dogane.'],['2024-2025','Specialista commercio estero, Kitronic','Vendite internazionali, documentazione di export e dogane.'],['2022-2024','Assistente del Direttore Generale e responsabile marketing, Dizayno Mobilya','Strategia di marketing, e-commerce e progetti con finanziamento pubblico (KOSGEB, Ministero del Commercio).'],['2022','Supporto alla selezione del personale, Gi Group / Grafton Recruitment','']],
+inH:'Tirocini',ins:[['2019-2020','Università Karamanoğlu Mehmetbey','Studentessa assistente, segreteria studenti e gestione documentale.'],['apr-mag 2013','Borsa İstanbul','Operatività di borsa, strategie di investimento e gestione dei fondi.'],['feb 2013','Consiglio dei Mercati dei Capitali della Turchia','Funzioni e vigilanza dei mercati dei capitali.'],['ago 2012','Banca Centrale della Repubblica di Turchia, Konya','Politica monetaria, tassi di cambio, inflazione ed emissione di moneta.'],['lug 2012','Autorità per le Tecnologie dell\'Informazione e della Comunicazione','Gestione dei reclami e reportistica nelle telecomunicazioni.']],
+volH:'Volontariato',vol:[['2023-oggi','Volontaria educativa, TEGV','Sostegno scolastico, alfabetizzazione e attività culturali per bambini.'],['2026','Staff studentesco, Konya Academic Publishing Summit (KAPS)','']],
+skH:'Competenze',sk:[['Metodi','Econometria spaziale (I di Moran, SDM), dati panel, regressione quantilica, classificazione con dati sbilanciati, machine learning interpretabile.'],['Software','Stata, R, EViews.'],['Lingue','Turco (madrelingua), inglese (competenza professionale), italiano (livello elementare), ungherese (livello elementare).'],['Referenze','Disponibili su richiesta.']],
+cH:'Contatti',cP:'Sono felice di parlare di opportunità di dottorato, collaborazioni di ricerca su innovazione regionale o IA e posizioni predottorali.',mail:'Scrivimi',loc:'Konya, Turchia'}
+};
+const ids=['about','research','outputs','training','experience','contact'];
+const e=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const list=a=>'<ul class="list">'+a.map(([w,h,p])=>`<li><span class="when">${e(w)}</span><div><h3>${e(h)}</h3>${p?`<p>${e(p)}</p>`:''}</div></li>`).join('')+'</ul>';
+const $=id=>document.getElementById(id);
+const render=k=>{
+  const t=L[k]||L.en;
+  document.documentElement.lang=k;
+  $('nav').innerHTML=t.nav.map((n,i)=>`<a href="#${ids[i]}">${e(n)}</a>`).join('');
+  $('lede').textContent=t.lede;$('emailChip').textContent=t.email;
+  $('mapcap').textContent=t.mapcap;$('hi').textContent=t.hi;$('lo').textContent=t.lo;
+  $('content').innerHTML=`
+<section class="band" id="about"><div class="wrap two"><div class="prose"><h2>${e(t.aboutH)}</h2>${t.about.map(p=>`<p>${e(p)}</p>`).join('')}</div>
+<div><h2>${e(t.intH)}</h2><ul class="tags">${t.ints.map(x=>`<li>${e(x)}</li>`).join('')}</ul></div></div></section>
+<section class="band alt" id="research"><div class="wrap"><h2>${e(t.resH)}</h2><div class="cards">${t.cards.map(c=>`<article class="card"><span class="k">${e(c.k)}</span><h3>${e(c.h)}</h3><p>${e(c.p)}</p><span class="meta">${e(c.m)}</span></article>`).join('')}</div></div></section>
+<section class="band" id="outputs"><div class="wrap two"><div><h2>${e(t.pubH)}</h2>${list(t.pubs)}</div><div><h2>${e(t.preH)}</h2>${list(t.pres)}</div></div></section>
+<section class="band alt" id="training"><div class="wrap two"><div><h2>${e(t.trH)}</h2>${list(t.tr)}<h2 class="gap">${e(t.certH)}</h2>${list(t.cert)}</div><div><h2>${e(t.netH)}</h2>${list(t.net)}<h2 class="gap">${e(t.eduH)}</h2>${list(t.edu)}</div></div></section>
+<section class="band" id="experience"><div class="wrap two"><div><h2>${e(t.rxH)}</h2>${list(t.rx)}</div><div><h2>${e(t.proH)}</h2>${list(t.pro)}</div></div></section>
+<section class="band alt"><div class="wrap two"><div><h2>${e(t.inH)}</h2>${list(t.ins)}</div><div><h2>${e(t.volH)}</h2>${list(t.vol)}<h2 class="gap">${e(t.skH)}</h2><div class="skills">${t.sk.map(([h,p])=>`<div><h3>${e(h)}</h3><p>${e(p)}</p></div>`).join('')}</div></div></div></section>
+<section class="band contact" id="contact"><div class="wrap"><h2>${e(t.cH)}</h2><p>${e(t.cP)}</p>
+<div class="ids" style="justify-content:flex-start"><a class="chip solid" href="mailto:${MAIL}">${e(t.mail)}</a><a class="chip" href="${ORCID}">ORCID</a><a class="chip" href="${LI}">LinkedIn</a><a class="chip" href="${RG}">ResearchGate</a></div>
+<div class="addr">${MAIL} · ORCID 0000-0003-0313-0225 · ${e(t.loc)}</div></div></section>`;
+  document.querySelectorAll('.langs button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.l===k)));
+  try{localStorage.setItem('rb-lang',k)}catch(_){}
+};
+let start='en';
+try{const s=localStorage.getItem('rb-lang');if(s&&L[s])start=s;else{const n=(navigator.language||'en').slice(0,2);if(L[n])start=n}}catch(_){}
+document.querySelectorAll('.langs button').forEach(b=>b.addEventListener('click',()=>render(b.dataset.l)));
+render(start);
+
+const s=$('map');
+let seed=42;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+const inShape=(u,v)=>{
+  if(u<0.08&&v<0.35)return true;
+  const top=0.18+0.10*Math.sin(u*3.2)+(u>0.75?-0.05:0),bot=0.86-0.08*Math.cos(u*4)-(u<0.18?0.12:0);
+  return u>0.06&&u<0.98&&v>top&&v<bot;
+};
+const hot=[[0.43,0.62,0.10,1],[0.17,0.36,0.08,0.9],[0.30,0.48,0.07,0.6],[0.82,0.45,0.10,-0.9],[0.70,0.70,0.09,-0.7]];
+const col=z=>z>0.55?'#d6453d':z>0.2?'#e98a6f':z<-0.45?'#3cc7c1':z<-0.15?'#8fd9d3':'#e9eefb';
+const hex=(x,y,k)=>{let p='';for(let a=0;a<6;a++){const t=Math.PI/180*(60*a-30);p+=(x+k*Math.cos(t)).toFixed(1)+','+(y+k*Math.sin(t)).toFixed(1)+' '}return p};
+const draw=()=>{
+  const W=s.clientWidth,H=s.clientHeight;if(!W||!H)return;
+  const cols=W<520?13:17,rows=7;
+  const r=Math.min(W/(cols*1.732+1),H/(rows*1.5+0.5))*0.98;
+  const hw=r*1.732,ox=(W-cols*hw-hw/2)/2,oy=(H-(rows*1.5+0.5)*r)/2+r;
+  seed=42;const pts=[];
+  for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){
+    const u=(i+0.5)/cols,v=(j+0.5)/rows;
+    if(!inShape(u,v))continue;
+    let z=(rnd()-0.5)*0.5;
+    for(const [hx,hy,w,a] of hot){const d=(u-hx)**2+(v-hy)**2;z+=a*Math.exp(-d/(2*w*w))}
+    pts.push({x:ox+i*hw+(j%2?hw/2:0),y:oy+j*r*1.5,z,u,v});
+  }
+  let konya=null,best=9,out='';
+  for(const p of pts){const d=(p.u-0.43)**2+(p.v-0.62)**2;if(d<best){best=d;konya=p}}
+  pts.forEach((p,n)=>{
+    out+=`<polygon points="${hex(p.x,p.y+r*0.12,r*0.9)}" fill="#0e2463" opacity=".55"/>`;
+    out+=`<polygon class="t" style="animation-delay:${(n*18)%900}ms" points="${hex(p.x,p.y,r*0.9)}" fill="${col(p.z)}"/>`;
+    out+=`<polygon points="${hex(p.x,p.y,r*0.62)}" fill="none" stroke="#ffffff" stroke-opacity=".35" stroke-width="1"/>`;
+  });
+  if(konya){
+    out+=`<polygon points="${hex(konya.x,konya.y,r*1.08)}" fill="none" stroke="#fff" stroke-width="3"/>`;
+    const ly=Math.min(konya.y+r*1.9,H-6);
+    out+=`<line x1="${konya.x}" y1="${konya.y+r*1.08}" x2="${konya.x}" y2="${ly-14}" stroke="#fff" stroke-width="1.5"/>`;
+    out+=`<text x="${konya.x}" y="${ly}" text-anchor="middle" font-family="Instrument Sans,sans-serif" font-weight="600" font-size="15" fill="#fff">Konya</text>`;
+  }
+  s.innerHTML='<style>.t{animation:pop .6s ease-out both}@keyframes pop{from{opacity:0}to{opacity:1}}</style>'+out;
+};
+const ro=new ResizeObserver(draw);ro.observe($('fig'));
+}
+</script>
+</body>
+</html>
