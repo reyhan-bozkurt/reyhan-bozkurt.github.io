@@ -2016,7 +2016,7 @@ const render=k=>{
 };
 const PAGE=document.documentElement.dataset.page||'en';
 const URLS={en:'/',tr:'/tr/',es:'/es/',it:'/it/'};
-if(PAGE==='en'&&location.pathname==='/'){try{const s=localStorage.getItem('rb-lang');const n=(navigator.language||'en').slice(0,2);const want=s||(L[n]?n:'en');if(want!=='en'&&URLS[want]){location.replace(URLS[want]);}}catch(_){}}
+if(PAGE==='en'&&location.pathname==='/'){try{const s=localStorage.getItem('rb-lang');const n=(navigator.language||'en').slice(0,2);const want=s||(L[n]?n:'en');if(want!=='en'&&URLS[want]){location.replace(URLS[want]+location.hash);}}catch(_){}}
 document.querySelectorAll('.langs button').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.l;try{localStorage.setItem('rb-lang',k)}catch(_){};if(k===PAGE)return;if(location.protocol.startsWith('http')&&location.hostname.endsWith('github.io'))location.href=URLS[k];else render(k);}));
 render(PAGE);
 
