@@ -53,6 +53,9 @@ nav a:hover{color:var(--ink);background:var(--soft)}
 .hero{padding-bottom:0}
 .hero h1{font-size:clamp(42px,6.5vw,76px);line-height:1.02;letter-spacing:-.02em;margin:0 0 14px;font-weight:700}
 .hero .wrap{border-bottom:1px solid var(--line);padding-bottom:28px}
+.who{display:flex;align-items:center;gap:clamp(16px,2.5vw,28px);margin:0 0 14px}
+.who h1{margin:0!important}
+.who img{width:clamp(84px,10vw,132px);height:auto;aspect-ratio:1;border-radius:50%;object-fit:cover;border:3px solid var(--bg);box-shadow:0 0 0 2px var(--cobf);flex:none}
 .lede{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:16px 48px;align-items:end}
 .lede p{margin:0;font-size:20px;line-height:1.5;max-width:36em}
 .ids{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
@@ -148,7 +151,7 @@ footer{font:14px "Instrument Sans",sans-serif;color:var(--mute);padding:20px max
 
 <main id="top">
 <section class="band hero"><div class="wrap">
-  <h1>Reyhan Bozkurt</h1>
+  <div class="who"><img src="photo.jpg" alt="Reyhan Bozkurt" width="600" height="600"><h1>Reyhan Bozkurt</h1></div>
   <div class="lede">
     <p id="lede">Economist working on how universities shape regional innovation in Türkiye, using spatial econometrics, and on the economics of artificial intelligence and automation.</p>
     <div class="ids">
