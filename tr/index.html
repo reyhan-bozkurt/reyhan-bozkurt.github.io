@@ -141,7 +141,7 @@ h3{font-size:19px;line-height:1.3;margin:0 0 6px;font-weight:600;letter-spacing:
 .contact{background:#16181d;color:#fff}
 .contact h2{color:#fff}
 .contact p{max-width:36em;margin:0 0 22px;color:#dfe6fb;font-size:19px}
-.contact .chip{border-color:#fff;color:#fff}
+.contact .chip{border-color:#fff;color:#fff;background:transparent;cursor:pointer;font:600 15px "Instrument Sans",sans-serif}
 .contact .chip.solid{background:#fff;color:#16181d}
 .contact .chip:hover{background:rgba(255,255,255,.12)}
 .contact .chip.solid:hover{background:#ececec}
@@ -187,7 +187,7 @@ footer{font:14px "Instrument Sans",sans-serif;color:var(--mute);padding:20px max
 
 <script>
 {
-const RG='https://www.researchgate.net/profile/Reyhan-Bozkurt',ORCID='https://orcid.org/0000-0003-0313-0225',LI='https://www.linkedin.com/in/reyhan-bozkurt-candidate-of-phd-b40ab341',MAIL='ryhn_bzkrt42@hotmail.com';
+const RG='https://www.researchgate.net/profile/Reyhan-Bozkurt',ORCID='https://orcid.org/0000-0003-0313-0225',LI='https://www.linkedin.com/in/reyhan-bozkurt-candidate-of-phd-b40ab341',MU='ryhn_bzkrt42',MD=['hotmail','com'].join('.'),MAILTXT=MU+' [at] '+MD;const mailTo=()=>'mai'+'lto:'+MU+String.fromCharCode(64)+MD;
 const L={
 "en": {
 "nav": [
@@ -623,7 +623,9 @@ const L={
 0
 ]
 ],
-"newsUp": "Upcoming"
+"newsUp": "Upcoming",
+"copy": "Copy email",
+"copied": "Copied"
 },
 "tr": {
 "nav": [
@@ -1059,7 +1061,9 @@ const L={
 0
 ]
 ],
-"newsUp": "Yaklaşan"
+"newsUp": "Yaklaşan",
+"copy": "E-postayı kopyala",
+"copied": "Kopyalandı"
 },
 "es": {
 "nav": [
@@ -1495,7 +1499,9 @@ const L={
 0
 ]
 ],
-"newsUp": "Próximamente"
+"newsUp": "Próximamente",
+"copy": "Copiar correo",
+"copied": "Copiado"
 }
 };
 const ids=['about','research','outputs','training','experience','journey','contact'];
@@ -1543,11 +1549,13 @@ const render=k=>{
 <section class="band" id="experience"><div class="wrap two"><div><h2>${e(t.rxH)}</h2>${list(t.rx)}</div><div><h2>${e(t.proH)}</h2>${list(t.pro)}<h2 class="gap">${e(t.skH)}</h2><div class="skills">${t.sk.map(([h,p])=>`<div><h3>${e(h)}</h3><p>${e(p)}</p></div>`).join('')}</div></div></div></section>
 <section class="band journey" id="journey"><div class="wrap"><div class="jtop"><div><h2>${e(t.jr.h)}</h2>${t.jr.p.map(p=>`<p>${e(p)}</p>`).join('')}</div><figure class="ph"><img src="/barcelona.jpg" alt="${e(t.jr.alt)}" width="460" height="530" loading="lazy"><figcaption>${e(t.jr.ph)}</figcaption></figure><div class="facts">${t.jr.facts.map(([n,l])=>`<div><b>${e(n)}</b><span>${e(l)}</span></div>`).join('')}</div></div>
 <ol class="path">${t.jr.steps.map(([w,h,p],i)=>`<li class="${i===t.jr.steps.length-1?'next':''}"><span class="yr">${e(w)}</span><div><h3>${e(h)}</h3><p>${e(p)}</p></div></li>`).join('')}</ol>
-<div class="open"><div><h3>${e(t.jr.cardH)}</h3><p>${e(t.jr.cardP)}</p></div><a class="chip solid" href="mailto:${MAIL}">${e(t.jr.cardB)}</a></div></div></section>
+<div class="open"><div><h3>${e(t.jr.cardH)}</h3><p>${e(t.jr.cardP)}</p></div><a class="chip solid js-mail" href="#contact">${e(t.jr.cardB)}</a></div></div></section>
 <section class="band contact" id="contact"><div class="wrap"><h2>${e(t.cH)}</h2><p>${e(t.cP)}</p>
-<div class="ids" style="justify-content:flex-start"><a class="chip solid" href="mailto:${MAIL}">${e(t.mail)}</a><a class="chip" href="/cv.pdf" data-goatcounter-click="cv-download-contact">CV (PDF)</a><a class="chip" href="${ORCID}">ORCID</a><a class="chip" href="${LI}">LinkedIn</a><a class="chip" href="${RG}">ResearchGate</a></div>
-<div class="addr">${MAIL} · ORCID 0000-0003-0313-0225 · ${e(t.loc)}</div></div></section>`;
+<div class="ids" style="justify-content:flex-start"><a class="chip solid js-mail" href="#contact">${e(t.mail)}</a><button type="button" class="chip" id="copyMail">${e(t.copy)}</button><a class="chip" href="/cv.pdf" data-goatcounter-click="cv-download-contact">CV (PDF)</a><a class="chip" href="${ORCID}">ORCID</a><a class="chip" href="${LI}">LinkedIn</a><a class="chip" href="${RG}">ResearchGate</a></div>
+<div class="addr">${e(MAILTXT)} · ORCID 0000-0003-0313-0225 · ${e(t.loc)}</div></div></section>`;
   document.querySelectorAll('.langs button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.l===k)));
+  document.querySelectorAll('.js-mail').forEach(a=>{a.href=mailTo();});
+  const cb=$('copyMail');if(cb)cb.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(MU+String.fromCharCode(64)+MD);cb.textContent=t.copied;setTimeout(()=>{cb.textContent=t.copy},2000)}catch(_){cb.textContent=MU+String.fromCharCode(64)+MD}});
 };
 const PAGE=document.documentElement.dataset.page||'en';
 const URLS={en:'/',tr:'/tr/',es:'/es/'};
