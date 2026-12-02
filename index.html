@@ -151,6 +151,7 @@ footer{font:14px "Instrument Sans",sans-serif;color:var(--mute);padding:20px max
 @media(max-width:860px){.lede{grid-template-columns:minmax(0,1fr)}.ids{justify-content:flex-start}.two{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.list li{grid-template-columns:minmax(0,1fr)}.lede p{font-size:18px}nav{order:3;width:100%}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pulse{animation:none!important}}
+.mailopts:not([hidden]){display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.7rem}
 </style>
 </head>
 <body>
@@ -2007,12 +2008,13 @@ const render=k=>{
 <ol class="path">${t.jr.steps.map(([w,h,p],i)=>`<li class="${i===t.jr.steps.length-1?'next':''}"><span class="yr">${e(w)}</span><div><h3>${e(h)}</h3><p>${e(p)}</p></div></li>`).join('')}</ol>
 <div class="open"><div><h3>${e(t.jr.cardH)}</h3><p>${e(t.jr.cardP)}</p></div><a class="chip solid" href="#contact">${e(t.jr.cardB)}</a></div></div></section>
 <section class="band contact" id="contact"><div class="wrap"><h2>${e(t.cH)}</h2><p>${e(t.cP)}</p>
-<div class="ids" style="justify-content:flex-start"><a class="chip solid js-mail" href="#contact">${e(t.mail)}</a><button type="button" class="chip" id="copyMail">${e(t.copy)}</button><a class="chip" href="/cv.pdf" data-goatcounter-click="cv-download-contact">CV (PDF)</a><a class="chip" href="${ORCID}">ORCID</a><a class="chip" href="${LI}">LinkedIn</a><a class="chip" href="${RG}">ResearchGate</a></div>
+<div class="ids" style="justify-content:flex-start"><button type="button" class="chip solid" id="mailBtn" aria-expanded="false">${e(t.mail)}</button><button type="button" class="chip" id="copyMail">${e(t.copy)}</button><a class="chip" href="/cv.pdf" data-goatcounter-click="cv-download-contact">CV (PDF)</a><a class="chip" href="${ORCID}">ORCID</a><a class="chip" href="${LI}">LinkedIn</a><a class="chip" href="${RG}">ResearchGate</a></div>
+<div class="mailopts" id="mailOpts" hidden><a class="chip js-mail" href="#contact">${e(({en:"Mail app",tr:"E-posta uygulaması",es:"App de correo",it:"App di posta"})[k]||"Mail app")}</a><a class="chip" id="gmLink" target="_blank" rel="noopener">Gmail</a><a class="chip" id="olLink" target="_blank" rel="noopener">Outlook</a></div>
 <div class="addr">${e(MAILTXT)} · ORCID 0000-0003-0313-0225 · ${e(t.loc)}</div></div></section>`;
   document.querySelectorAll('.langs button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.l===k)));
   document.querySelectorAll('.js-mail').forEach(a=>{a.href=mailTo();});
   document.querySelectorAll('.js-ask').forEach(a=>{a.href=mailTo()+'?subject='+encodeURIComponent(t.jr.cardS);});
-  const cb=$('copyMail');if(cb)cb.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(MU+String.fromCharCode(64)+MD);cb.textContent=t.copied;setTimeout(()=>{cb.textContent=t.copy},2000)}catch(_){cb.textContent=MU+String.fromCharCode(64)+MD}});
+  const ADDR=MU+String.fromCharCode(64)+MD;const copyTxt=async x=>{try{await navigator.clipboard.writeText(x);return true}catch(_){try{const ta=document.createElement('textarea');ta.value=x;ta.setAttribute('readonly','');ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();ta.setSelectionRange(0,99);const ok=document.execCommand('copy');ta.remove();return ok}catch(__){return false}}};const cb=$('copyMail');if(cb)cb.addEventListener('click',async()=>{if(await copyTxt(ADDR)){cb.textContent=t.copied;setTimeout(()=>{cb.textContent=t.copy},2000)}else{cb.textContent=ADDR}});const gm=$('gmLink');if(gm)gm.href='https://mail.google.com/mail/?view=cm&fs=1&to='+encodeURIComponent(ADDR);const ol=$('olLink');if(ol)ol.href='https://outlook.live.com/mail/0/deeplink/compose?to='+encodeURIComponent(ADDR);const mb=$('mailBtn'),mo=$('mailOpts');if(mb&&mo)mb.addEventListener('click',()=>{mo.hidden=!mo.hidden;mb.setAttribute('aria-expanded',String(!mo.hidden))});
 };
 const PAGE=document.documentElement.dataset.page||'en';
 const URLS={en:'/',tr:'/tr/',es:'/es/',it:'/it/'};
