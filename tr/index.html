@@ -169,7 +169,7 @@ footer{font:14px "Instrument Sans",sans-serif;color:var(--mute);padding:20px max
   <div class="lede">
     <p id="lede">Economist working on how universities shape regional innovation in Türkiye, using spatial econometrics, and on the economics of artificial intelligence and automation.</p>
     <div class="ids">
-      <a class="chip solid" href="/cv.pdf" id="cvChip">CV (PDF)</a>
+      <a class="chip solid" href="/cv.pdf" id="cvChip" data-goatcounter-click="cv-download-top">CV (PDF)</a>
       <a class="chip" href="https://orcid.org/0000-0003-0313-0225">ORCID</a>
       <a class="chip" href="https://www.linkedin.com/in/reyhan-bozkurt-candidate-of-phd-b40ab341">LinkedIn</a>
       <a class="chip" href="https://www.researchgate.net/profile/Reyhan-Bozkurt">ResearchGate</a>
@@ -1545,7 +1545,7 @@ const render=k=>{
 <ol class="path">${t.jr.steps.map(([w,h,p],i)=>`<li class="${i===t.jr.steps.length-1?'next':''}"><span class="yr">${e(w)}</span><div><h3>${e(h)}</h3><p>${e(p)}</p></div></li>`).join('')}</ol>
 <div class="open"><div><h3>${e(t.jr.cardH)}</h3><p>${e(t.jr.cardP)}</p></div><a class="chip solid" href="mailto:${MAIL}">${e(t.jr.cardB)}</a></div></div></section>
 <section class="band contact" id="contact"><div class="wrap"><h2>${e(t.cH)}</h2><p>${e(t.cP)}</p>
-<div class="ids" style="justify-content:flex-start"><a class="chip solid" href="mailto:${MAIL}">${e(t.mail)}</a><a class="chip" href="/cv.pdf">CV (PDF)</a><a class="chip" href="${ORCID}">ORCID</a><a class="chip" href="${LI}">LinkedIn</a><a class="chip" href="${RG}">ResearchGate</a></div>
+<div class="ids" style="justify-content:flex-start"><a class="chip solid" href="mailto:${MAIL}">${e(t.mail)}</a><a class="chip" href="/cv.pdf" data-goatcounter-click="cv-download-contact">CV (PDF)</a><a class="chip" href="${ORCID}">ORCID</a><a class="chip" href="${LI}">LinkedIn</a><a class="chip" href="${RG}">ResearchGate</a></div>
 <div class="addr">${MAIL} · ORCID 0000-0003-0313-0225 · ${e(t.loc)}</div></div></section>`;
   document.querySelectorAll('.langs button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.l===k)));
 };
@@ -1557,5 +1557,6 @@ render(PAGE);
 
 }
 </script>
+<script data-goatcounter="https://reyhanbozkurt.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
