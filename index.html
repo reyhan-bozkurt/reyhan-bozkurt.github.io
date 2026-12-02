@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-page="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -7,6 +7,10 @@
 <meta name="description" content="Reyhan Bozkurt, economist working on universities and regional innovation in Türkiye with spatial econometrics, and on the economics of AI. MSc candidate, Necmettin Erbakan University.">
 <meta name="author" content="Reyhan Bozkurt">
 <link rel="canonical" href="https://reyhan-bozkurt.github.io/">
+<link rel="alternate" hreflang="en" href="https://reyhan-bozkurt.github.io/">
+<link rel="alternate" hreflang="tr" href="https://reyhan-bozkurt.github.io/tr/">
+<link rel="alternate" hreflang="es" href="https://reyhan-bozkurt.github.io/es/">
+<link rel="alternate" hreflang="x-default" href="https://reyhan-bozkurt.github.io/"><meta property="og:locale" content="en_GB">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%238c1d2f'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='30' fill='%23fff'%3ERB%3C/text%3E%3C/svg%3E">
 <meta property="og:type" content="profile">
 <meta property="og:title" content="Reyhan Bozkurt, Economist">
@@ -161,11 +165,11 @@ footer{font:14px "Instrument Sans",sans-serif;color:var(--mute);padding:20px max
 
 <main id="top">
 <section class="band hero"><div class="wrap">
-  <div class="who"><img src="photo.jpg" alt="Reyhan Bozkurt" width="600" height="600"><h1>Reyhan Bozkurt</h1></div>
+  <div class="who"><img src="/photo.jpg" alt="Reyhan Bozkurt" width="600" height="600"><h1>Reyhan Bozkurt</h1></div>
   <div class="lede">
     <p id="lede">Economist working on how universities shape regional innovation in Türkiye, using spatial econometrics, and on the economics of artificial intelligence and automation.</p>
     <div class="ids">
-      <a class="chip solid" href="cv.pdf" id="cvChip">CV (PDF)</a>
+      <a class="chip solid" href="/cv.pdf" id="cvChip">CV (PDF)</a>
       <a class="chip" href="https://orcid.org/0000-0003-0313-0225">ORCID</a>
       <a class="chip" href="https://www.linkedin.com/in/reyhan-bozkurt-candidate-of-phd-b40ab341">LinkedIn</a>
       <a class="chip" href="https://www.researchgate.net/profile/Reyhan-Bozkurt">ResearchGate</a>
@@ -1537,19 +1541,19 @@ const render=k=>{
 <section class="band" id="outputs"><div class="wrap two"><div><h2>${e(t.pubH)}</h2>${list(t.pubs)}</div><div><h2>${e(t.preH)}</h2>${list(t.pres)}</div></div></section>
 <section class="band alt" id="training"><div class="wrap two"><div><h2>${e(t.trH)}</h2>${list(t.tr)}</div><div><h2>${e(t.netH)}</h2>${list(t.net)}<h2 class="gap">${e(t.eduH)}</h2>${list(t.edu)}</div></div></section>
 <section class="band" id="experience"><div class="wrap two"><div><h2>${e(t.rxH)}</h2>${list(t.rx)}</div><div><h2>${e(t.proH)}</h2>${list(t.pro)}<h2 class="gap">${e(t.skH)}</h2><div class="skills">${t.sk.map(([h,p])=>`<div><h3>${e(h)}</h3><p>${e(p)}</p></div>`).join('')}</div></div></div></section>
-<section class="band journey" id="journey"><div class="wrap"><div class="jtop"><div><h2>${e(t.jr.h)}</h2>${t.jr.p.map(p=>`<p>${e(p)}</p>`).join('')}</div><figure class="ph"><img src="barcelona.jpg" alt="${e(t.jr.alt)}" width="460" height="530" loading="lazy"><figcaption>${e(t.jr.ph)}</figcaption></figure><div class="facts">${t.jr.facts.map(([n,l])=>`<div><b>${e(n)}</b><span>${e(l)}</span></div>`).join('')}</div></div>
+<section class="band journey" id="journey"><div class="wrap"><div class="jtop"><div><h2>${e(t.jr.h)}</h2>${t.jr.p.map(p=>`<p>${e(p)}</p>`).join('')}</div><figure class="ph"><img src="/barcelona.jpg" alt="${e(t.jr.alt)}" width="460" height="530" loading="lazy"><figcaption>${e(t.jr.ph)}</figcaption></figure><div class="facts">${t.jr.facts.map(([n,l])=>`<div><b>${e(n)}</b><span>${e(l)}</span></div>`).join('')}</div></div>
 <ol class="path">${t.jr.steps.map(([w,h,p],i)=>`<li class="${i===t.jr.steps.length-1?'next':''}"><span class="yr">${e(w)}</span><div><h3>${e(h)}</h3><p>${e(p)}</p></div></li>`).join('')}</ol>
 <div class="open"><div><h3>${e(t.jr.cardH)}</h3><p>${e(t.jr.cardP)}</p></div><a class="chip solid" href="mailto:${MAIL}">${e(t.jr.cardB)}</a></div></div></section>
 <section class="band contact" id="contact"><div class="wrap"><h2>${e(t.cH)}</h2><p>${e(t.cP)}</p>
-<div class="ids" style="justify-content:flex-start"><a class="chip solid" href="mailto:${MAIL}">${e(t.mail)}</a><a class="chip" href="cv.pdf">CV (PDF)</a><a class="chip" href="${ORCID}">ORCID</a><a class="chip" href="${LI}">LinkedIn</a><a class="chip" href="${RG}">ResearchGate</a></div>
+<div class="ids" style="justify-content:flex-start"><a class="chip solid" href="mailto:${MAIL}">${e(t.mail)}</a><a class="chip" href="/cv.pdf">CV (PDF)</a><a class="chip" href="${ORCID}">ORCID</a><a class="chip" href="${LI}">LinkedIn</a><a class="chip" href="${RG}">ResearchGate</a></div>
 <div class="addr">${MAIL} · ORCID 0000-0003-0313-0225 · ${e(t.loc)}</div></div></section>`;
   document.querySelectorAll('.langs button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.l===k)));
-  try{localStorage.setItem('rb-lang',k)}catch(_){}
 };
-let start='en';
-try{const s=localStorage.getItem('rb-lang');if(s&&L[s])start=s;else{const n=(navigator.language||'en').slice(0,2);if(L[n])start=n}}catch(_){}
-document.querySelectorAll('.langs button').forEach(b=>b.addEventListener('click',()=>render(b.dataset.l)));
-render(start);
+const PAGE=document.documentElement.dataset.page||'en';
+const URLS={en:'/',tr:'/tr/',es:'/es/'};
+if(PAGE==='en'&&location.pathname==='/'){try{const s=localStorage.getItem('rb-lang');const n=(navigator.language||'en').slice(0,2);const want=s||(L[n]?n:'en');if(want!=='en'&&URLS[want]){location.replace(URLS[want]);}}catch(_){}}
+document.querySelectorAll('.langs button').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.l;try{localStorage.setItem('rb-lang',k)}catch(_){};if(k===PAGE)return;if(location.protocol.startsWith('http')&&location.hostname.endsWith('github.io'))location.href=URLS[k];else render(k);}));
+render(PAGE);
 
 }
 </script>
