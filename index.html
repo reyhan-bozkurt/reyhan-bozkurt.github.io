@@ -84,6 +84,16 @@ h3{font-size:19px;line-height:1.3;margin:0 0 6px;font-weight:600;letter-spacing:
 .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:18px 32px}
 .skills h3{font-size:16px;color:var(--cob)}
 .skills p{margin:0;font-size:16px}
+.newsband{padding-top:22px;padding-bottom:6px}
+.nh{font-size:20px;margin:0 0 12px}
+.news{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.news li{padding:14px 16px;border-radius:12px;background:var(--soft);border-top:3px solid var(--line)}
+.news li.up{border-top-color:var(--cobf)}
+.news time{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font:600 14px "Instrument Sans",sans-serif;color:var(--cob);margin-bottom:4px}
+.news .tag{font:600 12px "Instrument Sans",sans-serif;color:#fff;background:var(--cobf);border-radius:999px;padding:1px 8px}
+.news p{margin:0;font-size:15px;line-height:1.45}
+@media(max-width:1000px){.news{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.news{grid-template-columns:minmax(0,1fr)}}
 .mapband{padding-top:clamp(24px,3vw,40px)}
 .maphead{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 32px;margin-bottom:10px}
 .maphead h2{font-size:clamp(24px,2.6vw,32px);margin:0}
@@ -164,6 +174,7 @@ footer{font:14px "Instrument Sans",sans-serif;color:var(--mute);padding:20px max
   </div>
 </div></section>
 
+<section class="band newsband" aria-label="News"><div class="wrap"><h2 id="newsH" class="nh"></h2><ol class="news" id="news"></ol></div></section>
 <section class="band mapband" aria-label="Map"><div class="wrap"><div class="maphead"><h2 id="mh"></h2><p id="mp"></p></div><div class="map" id="mapbox"><svg id="map" role="img" aria-label="World map"></svg></div><ol class="places" id="places"></ol></div></section>
 
 <div id="content"></div>
@@ -584,7 +595,31 @@ const L={
 "cP": "I welcome conversations about PhD opportunities, research collaboration on regional innovation or AI, and predoctoral positions.",
 "mail": "Email me",
 "loc": "Konya, Türkiye",
-"upd": "Last updated December 2026"
+"upd": "Last updated December 2026",
+"newsH": "News",
+"news": [
+[
+"19 Dec 2026",
+"Poster at the TGSS Symposium, Istanbul: complementary health insurance and machine learning.",
+1
+],
+[
+"Dec 2026",
+"Joined COST Action AI-GUIDE (CA25157), Working Group 1 on AI policy and governance.",
+0
+],
+[
+"Nov 2026",
+"Joined COST Action PHESPiC (CA25103), Working Groups 3 and 5.",
+0
+],
+[
+"Oct 2026",
+"Co-authored paper presented at UMYOS 2026, Karaman. Joined COST Action HUMAN-IT (CA24167).",
+0
+]
+],
+"newsUp": "Upcoming"
 },
 "tr": {
 "nav": [
@@ -996,7 +1031,31 @@ const L={
 "cP": "Doktora olanakları, bölgesel inovasyon ya da yapay zekâ alanında araştırma iş birlikleri ve doktora öncesi araştırma pozisyonları hakkında görüşmekten memnuniyet duyarım.",
 "mail": "E-posta gönder",
 "loc": "Konya, Türkiye",
-"upd": "Son güncelleme: Aralık 2026"
+"upd": "Son güncelleme: Aralık 2026",
+"newsH": "Haberler",
+"news": [
+[
+"19 Ara 2026",
+"TGSS Sempozyumu, İstanbul: tamamlayıcı sağlık sigortası ve makine öğrenmesi posteri.",
+1
+],
+[
+"Ara 2026",
+"COST AI-GUIDE (CA25157) ağına, yapay zekâ politikası ve yönetişimi üzerine 1. Çalışma Grubu'na katıldım.",
+0
+],
+[
+"Kas 2026",
+"COST PHESPiC (CA25103) ağına, 3. ve 5. Çalışma Gruplarına katıldım.",
+0
+],
+[
+"Eki 2026",
+"Ortak çalışmamız UMYOS 2026'da (Karaman) sunuldu. COST HUMAN-IT (CA24167) ağına katıldım.",
+0
+]
+],
+"newsUp": "Yaklaşan"
 },
 "es": {
 "nav": [
@@ -1408,7 +1467,31 @@ const L={
 "cP": "Estoy abierta a conversar sobre oportunidades de doctorado, colaboraciones de investigación en innovación regional o IA y puestos predoctorales.",
 "mail": "Escríbeme",
 "loc": "Konia, Turquía",
-"upd": "Última actualización: diciembre de 2026"
+"upd": "Última actualización: diciembre de 2026",
+"newsH": "Noticias",
+"news": [
+[
+"19 dic 2026",
+"Póster en el Simposio TGSS, Estambul: seguro de salud complementario y aprendizaje automático.",
+1
+],
+[
+"dic 2026",
+"Me uní a la Acción COST AI-GUIDE (CA25157), Grupo de Trabajo 1 sobre política y gobernanza de la IA.",
+0
+],
+[
+"nov 2026",
+"Me uní a la Acción COST PHESPiC (CA25103), Grupos de Trabajo 3 y 5.",
+0
+],
+[
+"oct 2026",
+"Trabajo en coautoría presentado en UMYOS 2026, Karaman. Me uní a la Acción COST HUMAN-IT (CA24167).",
+0
+]
+],
+"newsUp": "Próximamente"
 }
 };
 const ids=['about','research','outputs','training','experience','journey','contact'];
@@ -1446,7 +1529,7 @@ const render=k=>{
   document.documentElement.lang=k;
   $('nav').innerHTML=t.nav.map((n,i)=>`<a href="#${ids[i]}">${e(n)}</a>`).join('');
   $('lede').textContent=t.lede;
-  $('upd').textContent=t.upd;$('mh').textContent=t.mh;$('mp').textContent=t.mp;$('places').innerHTML=t.pl.map((p,i)=>`<li class="${i===0?'home':i>=t.pl.length-2?'next':''}"><i></i><b>${e(p[1])}</b><span>${e(p[2])}</span></li>`).join('');cur=t;draw();
+  $('upd').textContent=t.upd;$('newsH').textContent=t.newsH;$('news').innerHTML=t.news.map(([d,x,u])=>`<li class="${u?'up':''}"><time>${e(d)}${u?`<span class="tag">${e(t.newsUp)}</span>`:''}</time><p>${e(x)}</p></li>`).join('');$('mh').textContent=t.mh;$('mp').textContent=t.mp;$('places').innerHTML=t.pl.map((p,i)=>`<li class="${i===0?'home':i>=t.pl.length-2?'next':''}"><i></i><b>${e(p[1])}</b><span>${e(p[2])}</span></li>`).join('');cur=t;draw();
   $('content').innerHTML=`
 <section class="band" id="about"><div class="wrap two"><div class="prose"><h2>${e(t.aboutH)}</h2>${t.about.map(p=>`<p>${e(p)}</p>`).join('')}</div>
 <div><h2>${e(t.intH)}</h2><ul class="tags">${t.ints.map(x=>`<li>${e(x)}</li>`).join('')}</ul></div></div></section>
