@@ -2025,5 +2025,29 @@ render(PAGE);
 }
 </script>
 <script data-goatcounter="https://reyhanbozkurt.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<!-- Google Analytics, loaded only after visitor consent -->
+<div id="ckb" role="region" aria-label="Cookies" hidden style="position:fixed;left:16px;right:16px;bottom:16px;z-index:9999;max-width:560px;margin:0 auto;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:14px 16px;box-shadow:0 6px 24px rgba(0,0,0,.15);font-size:14px;line-height:1.45">
+<p id="ckt" style="margin:0 0 10px"></p>
+<div style="display:flex;gap:8px;justify-content:flex-end"><button type="button" id="ckn" class="chip"></button><button type="button" id="cky" class="chip solid"></button></div>
+</div>
+<script>
+(function(){
+var GA_ID="G-PQY6YNN287",K="ga-consent";
+var T={en:["This site uses Google Analytics cookies to see how many people visit. Is that OK?","Decline","Accept"],
+tr:["Bu site, kaç kişinin ziyaret ettiğini görmek için Google Analytics çerezleri kullanır. Kabul ediyor musunuz?","Reddet","Kabul et"],
+es:["Este sitio usa cookies de Google Analytics para saber cuántas personas lo visitan. ¿Está de acuerdo?","Rechazar","Aceptar"],
+it:["Questo sito usa i cookie di Google Analytics per sapere quante persone lo visitano. Va bene?","Rifiuta","Accetta"]};
+function get(){try{return localStorage.getItem(K)}catch(e){return null}}
+function set(v){try{localStorage.setItem(K,v)}catch(e){}}
+function load(){var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id="+GA_ID;document.head.appendChild(s);
+window.dataLayer=window.dataLayer||[];window.gtag=function(){dataLayer.push(arguments)};gtag("js",new Date());gtag("config",GA_ID,{anonymize_ip:true});}
+var c=get();if(c==="yes"){load();return}if(c==="no")return;
+var b=document.getElementById("ckb"),l=(document.documentElement.lang||"en").slice(0,2),t=T[l]||T.en;
+document.getElementById("ckt").textContent=t[0];document.getElementById("ckn").textContent=t[1];document.getElementById("cky").textContent=t[2];
+b.hidden=false;
+document.getElementById("cky").onclick=function(){set("yes");b.hidden=true;load()};
+document.getElementById("ckn").onclick=function(){set("no");b.hidden=true};
+})();
+</script>
 </body>
 </html>
