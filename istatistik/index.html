@@ -90,9 +90,14 @@ svg text{fill:var(--mute);font-size:11px}
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   function d2(d){return d.toISOString().slice(0,10)}
   function range(){var e=new Date(),s=new Date();s.setDate(e.getDate()-(days-1));return 'start='+d2(s)+'&end='+d2(e)}
-  function get(path){
+  function get(path,tries){
+    tries=tries||0;
     return fetch(API+path+(path.indexOf('?')<0?'?':'&')+range(),{headers:{'Authorization':'Bearer '+tok(),'Content-Type':'application/json'}})
-      .then(function(r){if(r.status===401||r.status===403)throw new Error('auth');if(!r.ok)throw new Error('HTTP '+r.status);return r.json()});
+      .then(function(r){if(r.status===401||r.status===403)throw new Error('auth');if(!r.ok)throw new Error('HTTP '+r.status);return r.json()})
+      .catch(function(e){
+        if(e.message==='auth'||tries>=4)throw e;
+        return new Promise(function(r){setTimeout(r,1200*(tries+1))}).then(function(){return get(path,tries+1)});
+      });
   }
   function cnt(x){return x.count!=null?x.count:(x.count_unique!=null?x.count_unique:0)}
   function bars(el,items){
@@ -127,7 +132,7 @@ svg text{fill:var(--mute);font-size:11px}
         $('k-cv').textContent=h.filter(function(x){return /^cv-download/.test(x.path)}).reduce(function(a,x){return a+cnt(x)},0);
         bars('pages',h.filter(function(x){return !/^read-/.test(x.path)}).map(function(x){return[PG[x.path]||x.title||x.path,cnt(x)]}).sort(function(a,b){return b[1]-a[1]}).slice(0,10));
       })}];
-    T.reduce(function(pr,f){return pr.then(function(){return new Promise(function(r){setTimeout(r,250)})}).then(f)},Promise.resolve())
+    T.reduce(function(pr,f){return pr.then(function(){return new Promise(function(r){setTimeout(r,600)})}).then(f)},Promise.resolve())
 .then(function(){$('upd').textContent='Son güncelleme: '+new Date().toLocaleString('tr-TR')+'. Kendi ziyaretleriniz sayılmaz.'})
       .catch(function(e){
         if(e.message==='auth'){try{localStorage.removeItem(KEY)}catch(_){};show();$('err').textContent='API anahtarı kabul edilmedi. Anahtarı ve “Read statistics” iznini kontrol edin.';}
