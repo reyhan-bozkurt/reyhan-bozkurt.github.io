@@ -112,23 +112,23 @@ svg text{fill:var(--mute);font-size:11px}
   function list(page,el,map){return get('/stats/'+page+'?limit=10').then(function(j){bars(el,(j.stats||[]).map(function(x){return[map?map(x):(x.name||x.id||'(bilinmiyor)'),cnt(x)]}));return j.stats||[]})}
   function load(){
     $('err').textContent='';$('upd').textContent='Yükleniyor…';
-    Promise.all([
-      get('/stats/total').then(function(j){$('k-v').textContent=j.total!=null?j.total:'–';daily(j.stats||[])}),
-      list('locations','locations').then(function(s){$('k-c').textContent=s.filter(function(x){return x.id}).length}),
-      list('campaigns','campaigns'),
-      list('toprefs','toprefs',function(x){return x.name||'(doğrudan / bilinmiyor)'}),
-      list('languages','languages'),
-      list('sizes','sizes'),
-      list('systems','systems'),
-      get('/stats/hits?limit=100').then(function(j){
+    var T=[function(){return get('/stats/total').then(function(j){$('k-v').textContent=j.total!=null?j.total:'–';daily(j.stats||[])})},
+      function(){return list('locations','locations').then(function(s){$('k-c').textContent=s.filter(function(x){return x.id&&x.id!=='(unknown)'}).length})},
+      function(){return list('campaigns','campaigns')},
+      function(){return list('toprefs','toprefs',function(x){return x.name||'(doğrudan / bilinmiyor)'})},
+      function(){return list('languages','languages',function(x){return x.name==='(unknown)'?'(bilinmiyor)':x.name})},
+      function(){return list('sizes','sizes')},
+      function(){return list('systems','systems')},
+      function(){return get('/stats/hits?limit=100').then(function(j){
         var h=j.hits||[];
         var rd=h.filter(function(x){return /^read-/.test(x.path)});
         bars('read',rd.map(function(x){return[SEC[x.path]||x.path.slice(5),cnt(x)]}).sort(function(a,b){return b[1]-a[1]}));
         $('k-r').textContent=rd.reduce(function(a,x){return a+cnt(x)},0);
         $('k-cv').textContent=h.filter(function(x){return /^cv-download/.test(x.path)}).reduce(function(a,x){return a+cnt(x)},0);
         bars('pages',h.filter(function(x){return !/^read-/.test(x.path)}).map(function(x){return[PG[x.path]||x.title||x.path,cnt(x)]}).sort(function(a,b){return b[1]-a[1]}).slice(0,10));
-      })
-    ]).then(function(){$('upd').textContent='Son güncelleme: '+new Date().toLocaleString('tr-TR')+'. Kendi ziyaretleriniz sayılmaz.'})
+      })}];
+    T.reduce(function(pr,f){return pr.then(function(){return new Promise(function(r){setTimeout(r,250)})}).then(f)},Promise.resolve())
+.then(function(){$('upd').textContent='Son güncelleme: '+new Date().toLocaleString('tr-TR')+'. Kendi ziyaretleriniz sayılmaz.'})
       .catch(function(e){
         if(e.message==='auth'){try{localStorage.removeItem(KEY)}catch(_){};show();$('err').textContent='API anahtarı kabul edilmedi. Anahtarı ve “Read statistics” iznini kontrol edin.';}
         else{$('err').textContent='Veriler alınamadı ('+e.message+'). Biraz sonra yenileyin.';$('upd').textContent='';}
