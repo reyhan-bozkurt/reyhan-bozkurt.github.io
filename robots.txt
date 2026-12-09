@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
+Disallow: /istatistik/
 Sitemap: https://reyhan-bozkurt.github.io/sitemap.xml
