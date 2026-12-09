@@ -2466,6 +2466,32 @@ render(PAGE);
 }
 </script>
 <script data-goatcounter="https://reyhanbozkurt.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+/* Section read tracking: counts a GoatCounter event "read-<section>" once per page view,
+   when a section stays at least 40% visible for 3 seconds. */
+(function(){
+  if(!('IntersectionObserver' in window))return;
+  var seen={},timers={};
+  function send(id){
+    if(seen[id])return;
+    if(!window.goatcounter||!window.goatcounter.count){setTimeout(function(){send(id)},1000);return;}
+    seen[id]=1;
+    window.goatcounter.count({path:'read-'+id,title:'Read: '+id,event:true});
+  }
+  var io=new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      var id=e.target.id;
+      if(e.isIntersecting&&e.intersectionRatio>=0.4){
+        if(!timers[id]&&!seen[id])timers[id]=setTimeout(function(){send(id)},3000);
+      }else if(timers[id]){clearTimeout(timers[id]);timers[id]=null;}
+    });
+  },{threshold:[0,0.4]});
+  function start(){document.querySelectorAll('section[id], #news').forEach(function(s){io.observe(s)});
+    var c=document.getElementById('content');
+    if(c&&window.MutationObserver)new MutationObserver(function(){c.querySelectorAll('section[id]').forEach(function(s){io.observe(s)})}).observe(c,{childList:true});}
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+})();
+</script>
 <!-- Google Analytics, loaded only after visitor consent -->
 <div id="ckb" role="region" aria-label="Cookies" hidden style="position:fixed;left:16px;right:16px;bottom:16px;z-index:9999;max-width:560px;margin:0 auto;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:14px 16px;box-shadow:0 6px 24px rgba(0,0,0,.15);font-size:14px;line-height:1.45">
 <p id="ckt" style="margin:0 0 10px"></p>
