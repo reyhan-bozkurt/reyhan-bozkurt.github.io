@@ -82,7 +82,7 @@ svg text{fill:var(--mute);font-size:11px}
 </main>
 <script>
 (function(){
-  var API='https://reyhanbozkurt.goatcounter.com/api/v0', KEY='rb-gc-api', days=7;
+  var API='https://reyhanbozkurt.goatcounter.com/api/v0', KEY='rb-gc-api', days=7, gen=0;
   var SEC={'read-news':'Haberler','read-about':'Hakkımda','read-research':'Araştırma','read-outputs':'Yayınlar','read-training':'Eğitimler','read-experience':'Deneyim','read-journey':'Yolculuk (harita)','read-contact':'İletişim'};
   var PG={'/':'İngilizce (ana sayfa)','/tr':'Türkçe','/es':'İspanyolca','/it':'İtalyanca','/fr':'Fransızca','cv-download-top':'CV indirme (üst buton)','cv-download-contact':'CV indirme (iletişim)'};
   var $=function(i){return document.getElementById(i)};
@@ -116,7 +116,7 @@ svg text{fill:var(--mute);font-size:11px}
   }
   function list(page,el,map){return get('/stats/'+page+'?limit=10').then(function(j){bars(el,(j.stats||[]).filter(function(x){return cnt(x)>0}).map(function(x){return[map?map(x):(x.name||x.id||'(bilinmiyor)'),cnt(x)]}));return j.stats||[]})}
   function load(){
-    $('err').textContent='';$('upd').textContent='Yükleniyor…';
+    $('err').textContent='';$('upd').textContent='Yükleniyor…';['k-v','k-c','k-cv','k-r'].forEach(function(i){$(i).textContent='…'});['daily','locations','read','campaigns','toprefs','pages','languages','sizes','systems'].forEach(function(i){$(i).innerHTML='<p class="empty">Yükleniyor…</p>'});
     var T=[function(){return get('/stats/total').then(function(j){$('k-v').textContent=j.total!=null?j.total:'–';daily(j.stats||[])})},
       function(){return list('locations','locations').then(function(s){$('k-c').textContent=s.filter(function(x){return x.id&&x.id!=='(unknown)'}).length})},
       function(){return list('campaigns','campaigns')},
@@ -132,12 +132,15 @@ svg text{fill:var(--mute);font-size:11px}
         $('k-cv').textContent=h.filter(function(x){return /^cv-download/.test(x.path)}).reduce(function(a,x){return a+cnt(x)},0);
         bars('pages',h.filter(function(x){return !/^read-/.test(x.path)}).map(function(x){return[PG[x.path]||x.title||x.path,cnt(x)]}).sort(function(a,b){return b[1]-a[1]}).slice(0,10));
       })}];
-    T.reduce(function(pr,f){return pr.then(function(){return new Promise(function(r){setTimeout(r,600)})}).then(f)},Promise.resolve())
-.then(function(){$('upd').textContent='Son güncelleme: '+new Date().toLocaleString('tr-TR')+'. Kendi ziyaretleriniz sayılmaz.'})
-      .catch(function(e){
-        if(e.message==='auth'){try{localStorage.removeItem(KEY)}catch(_){};show();$('err').textContent='API anahtarı kabul edilmedi. Anahtarı ve “Read statistics” iznini kontrol edin.';}
-        else{$('err').textContent='Veriler alınamadı ('+e.message+'). Biraz sonra yenileyin.';$('upd').textContent='';}
-      });
+    var my=++gen, failed=0, authErr=false;
+    T.reduce(function(pr,f){
+      return pr.then(function(){if(my!==gen||authErr)return;return new Promise(function(r){setTimeout(r,700)}).then(function(){if(my!==gen)return;return f()}).catch(function(e){if(e.message==='auth')authErr=true;else failed++;})});
+    },Promise.resolve()).then(function(){
+      if(my!==gen)return;
+      if(authErr){try{localStorage.removeItem(KEY)}catch(_){};show();$('err').textContent='API anahtarı kabul edilmedi. Anahtarı ve “Read statistics” iznini kontrol edin.';return;}
+      $('err').textContent=failed?(failed+' bölüm yüklenemedi. Sayfayı birazdan yenileyin.'):'';
+      $('upd').textContent='Son güncelleme: '+new Date().toLocaleString('tr-TR')+'. Kendi ziyaretleriniz sayılmaz.';
+    });
   }
   function show(){var ok=!!tok();$('setup').hidden=ok;$('rep').hidden=!ok;$('out').hidden=!ok;if(ok)load();}
   $('save').onclick=function(){var v=$('tok').value.trim();if(v.length<10){$('err').textContent='Anahtar eksik görünüyor.';return}try{localStorage.setItem(KEY,v)}catch(_){}show();};
