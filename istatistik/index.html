@@ -4,53 +4,141 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>Site istatistikleri</title>
+<title>Site raporu</title>
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#101217);--ink:light-dark(#16181d,#eceef2);--mute:light-dark(#555b66,#a3aab6);--red:light-dark(#8c1d2f,#ff9aa8);--line:light-dark(#e3e4e8,#262a33)}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#101217);--card:light-dark(#fafafb,#161920);--ink:light-dark(#16181d,#eceef2);--mute:light-dark(#555b66,#a3aab6);--red:light-dark(#8c1d2f,#ff9aa8);--redf:light-dark(#8c1d2f22,#ff9aa833);--line:light-dark(#e3e4e8,#262a33)}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Segoe UI",sans-serif}
-main{max-width:720px;margin:40px auto;padding:0 18px}
-h1{font-size:22px;margin:0 0 6px}
-h2{font-size:15px;margin:26px 0 10px;color:var(--mute);font-weight:600}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1100px;margin:0 auto;padding:24px 18px 60px}
+header{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:18px}
+h1{font-size:22px;margin:0 14px 0 0}
+h2{font-size:14px;margin:0 0 10px;color:var(--mute);font-weight:600;text-transform:uppercase;letter-spacing:.04em}
+.sp{flex:1}
 .mute{color:var(--mute);font-size:13px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
-a.card{display:block;border:1px solid var(--line);border-radius:12px;padding:14px 16px;color:var(--ink);text-decoration:none}
-a.card:hover{border-color:var(--red)}
-a.card b{display:block;color:var(--red);margin-bottom:2px}
-.chips{display:flex;gap:8px;margin-top:8px}
-.chip{border:1px solid var(--red);color:var(--red);background:none;border-radius:999px;padding:5px 12px;cursor:pointer;font:inherit}
+.chip{border:1px solid var(--red);color:var(--red);background:none;border-radius:999px;padding:5px 12px;cursor:pointer;font:inherit;text-decoration:none}
 .chip.on{background:var(--red);color:var(--bg)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:12px}
+.kpi,.box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.kpi b{display:block;font-size:28px;line-height:1.1;color:var(--red)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px;margin-top:12px}
+.row{display:grid;grid-template-columns:minmax(90px,38%) 1fr 40px;gap:8px;align-items:center;margin:5px 0;font-size:14px}
+.row .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bar{height:10px;background:var(--redf);border-radius:6px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--red);border-radius:6px}
+.row .c{text-align:right;font-variant-numeric:tabular-nums}
+svg text{fill:var(--mute);font-size:11px}
+#setup{max-width:600px;margin:30px auto}
+#setup input{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);margin:8px 0}
+#setup ol{padding-left:20px}
+.empty{color:var(--mute);font-size:13px}
+#err{color:var(--red)}
 </style>
 </head>
 <body>
 <main>
-  <h1>Site istatistikleri</h1>
-  <p class="mute">Bağlantılar GoatCounter panelini yeni sekmede açar. GoatCounter'a giriş yapmış olmanız yeterli.</p>
-  <div class="chips">
-    <button class="chip" data-p="day">Bugün</button>
-    <button class="chip on" data-p="week">Bu hafta</button>
-    <button class="chip" data-p="month">Bu ay</button>
+<header>
+  <h1>Site raporu</h1>
+  <button class="chip" data-p="1">Bugün</button>
+  <button class="chip on" data-p="7">Son 7 gün</button>
+  <button class="chip" data-p="30">Son 30 gün</button>
+  <button class="chip" data-p="90">Son 90 gün</button>
+  <span class="sp"></span>
+  <a class="chip" href="https://reyhanbozkurt.goatcounter.com/" target="_blank" rel="noopener">GoatCounter</a>
+  <button class="chip" id="out" hidden>Çıkış</button>
+</header>
+
+<section id="setup" hidden>
+  <p>Raporu görmek için bir kez GoatCounter API anahtarı girmeniz gerekiyor. Anahtar sadece bu tarayıcıda saklanır, sitenin koduna ya da GitHub'a yazılmaz.</p>
+  <ol class="mute">
+    <li><a href="https://reyhanbozkurt.goatcounter.com/user/api" target="_blank" rel="noopener">GoatCounter → API</a> sayfasını açın.</li>
+    <li>Yeni anahtar oluşturun, ad olarak “rapor” yazın ve sadece <b>Read statistics</b> iznini işaretleyin.</li>
+    <li>Oluşan anahtarı kopyalayıp aşağıya yapıştırın.</li>
+  </ol>
+  <input id="tok" placeholder="API anahtarı" autocomplete="off">
+  <button class="chip on" id="save">Kaydet ve raporu aç</button>
+</section>
+<p id="err"></p>
+
+<section id="rep" hidden>
+  <div class="kpis">
+    <div class="kpi"><span class="mute">Ziyaret</span><b id="k-v">–</b></div>
+    <div class="kpi"><span class="mute">Ülke</span><b id="k-c">–</b></div>
+    <div class="kpi"><span class="mute">CV indirme</span><b id="k-cv">–</b></div>
+    <div class="kpi"><span class="mute">Okunan bölüm</span><b id="k-r">–</b></div>
   </div>
-  <h2>Ziyaretler</h2>
+  <div class="box"><h2>Günlük ziyaret</h2><div id="daily"></div></div>
   <div class="grid">
-    <a class="card" data-f="" target="_blank" rel="noopener"><b>Tüm ziyaretler</b><span class="mute">Ülke, bölge, dil, kaynak</span></a>
-    <a class="card" data-f="read-" target="_blank" rel="noopener"><b>Okunan bölümler</b><span class="mute">Hangi bölümler okundu</span></a>
-    <a class="card" data-f="cv-download" target="_blank" rel="noopener"><b>CV indirmeleri</b><span class="mute">Kim, nereden indirdi</span></a>
+    <div class="box"><h2>Ülkeler</h2><div id="locations"></div></div>
+    <div class="box"><h2>Okunan bölümler</h2><div id="read"></div></div>
+    <div class="box"><h2>Kampanyalar (kişiye özel linkler)</h2><div id="campaigns"></div></div>
+    <div class="box"><h2>Nereden geldiler</h2><div id="toprefs"></div></div>
+    <div class="box"><h2>Sayfalar ve dil sürümleri</h2><div id="pages"></div></div>
+    <div class="box"><h2>Tarayıcı dili</h2><div id="languages"></div></div>
+    <div class="box"><h2>Cihaz</h2><div id="sizes"></div></div>
+    <div class="box"><h2>İşletim sistemi</h2><div id="systems"></div></div>
   </div>
-  <h2>Dil sürümleri</h2>
-  <div class="grid">
-    <a class="card" data-f="/tr" target="_blank" rel="noopener"><b>Türkçe</b><span class="mute">/tr</span></a>
-    <a class="card" data-f="/es" target="_blank" rel="noopener"><b>İspanyolca</b><span class="mute">/es</span></a>
-    <a class="card" data-f="/it" target="_blank" rel="noopener"><b>İtalyanca</b><span class="mute">/it</span></a>
-    <a class="card" data-f="/fr" target="_blank" rel="noopener"><b>Fransızca</b><span class="mute">/fr</span></a>
-  </div>
+  <p class="mute" id="upd"></p>
+</section>
 </main>
 <script>
 (function(){
-  var B='https://reyhanbozkurt.goatcounter.com/', p='week';
-  function upd(){document.querySelectorAll('a[data-f]').forEach(function(a){a.href=B+'?hl-period='+p+'&filter='+encodeURIComponent(a.dataset.f)});}
-  document.querySelectorAll('[data-p]').forEach(function(b){b.onclick=function(){p=b.dataset.p;document.querySelectorAll('[data-p]').forEach(function(x){x.classList.toggle('on',x===b)});upd();}});
-  upd();
+  var API='https://reyhanbozkurt.goatcounter.com/api/v0', KEY='rb-gc-api', days=7;
+  var SEC={'read-news':'Haberler','read-about':'Hakkımda','read-research':'Araştırma','read-outputs':'Yayınlar','read-training':'Eğitimler','read-experience':'Deneyim','read-journey':'Yolculuk (harita)','read-contact':'İletişim'};
+  var PG={'/':'İngilizce (ana sayfa)','/tr':'Türkçe','/es':'İspanyolca','/it':'İtalyanca','/fr':'Fransızca','cv-download-top':'CV indirme (üst buton)','cv-download-contact':'CV indirme (iletişim)'};
+  var $=function(i){return document.getElementById(i)};
+  function tok(){try{return localStorage.getItem(KEY)}catch(_){return null}}
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function d2(d){return d.toISOString().slice(0,10)}
+  function range(){var e=new Date(),s=new Date();s.setDate(e.getDate()-(days-1));return 'start='+d2(s)+'&end='+d2(e)}
+  function get(path){
+    return fetch(API+path+(path.indexOf('?')<0?'?':'&')+range(),{headers:{'Authorization':'Bearer '+tok(),'Content-Type':'application/json'}})
+      .then(function(r){if(r.status===401||r.status===403)throw new Error('auth');if(!r.ok)throw new Error('HTTP '+r.status);return r.json()});
+  }
+  function cnt(x){return x.count!=null?x.count:(x.count_unique!=null?x.count_unique:0)}
+  function bars(el,items){
+    if(!items.length){$(el).innerHTML='<p class="empty">Bu dönemde veri yok.</p>';return}
+    var m=Math.max.apply(null,items.map(function(x){return x[1]}))||1;
+    $(el).innerHTML=items.map(function(x){return '<div class="row"><span class="n" title="'+esc(x[0])+'">'+esc(x[0])+'</span><span class="bar"><i style="width:'+(x[1]/m*100).toFixed(1)+'%"></i></span><span class="c">'+x[1]+'</span></div>'}).join('');
+  }
+  function daily(stats){
+    var W=1000,H=160,P=22,n=stats.length||1,bw=(W-P)/n,m=Math.max.apply(null,stats.map(function(s){return s.daily||0}).concat([1]));
+    var o='<svg viewBox="0 0 '+W+' '+(H+20)+'" width="100%" role="img" aria-label="Günlük ziyaret">';
+    stats.forEach(function(s,i){var v=s.daily||0,h=v/m*(H-10),x=P+i*bw;
+      o+='<rect x="'+(x+bw*.15)+'" y="'+(H-h)+'" width="'+(bw*.7)+'" height="'+h+'" rx="3" fill="var(--red)"><title>'+s.day+': '+v+'</title></rect>';
+      if(n<=31&&(n<=10||i%Math.ceil(n/10)===0))o+='<text x="'+(x+bw/2)+'" y="'+(H+14)+'" text-anchor="middle">'+s.day.slice(5).replace('-','.')+'</text>';
+      if(v&&n<=31)o+='<text x="'+(x+bw/2)+'" y="'+(H-h-4)+'" text-anchor="middle">'+v+'</text>';});
+    $('daily').innerHTML=o+'<text x="0" y="12">'+m+'</text></svg>';
+  }
+  function list(page,el,map){return get('/stats/'+page+'?limit=10').then(function(j){bars(el,(j.stats||[]).map(function(x){return[map?map(x):(x.name||x.id||'(bilinmiyor)'),cnt(x)]}));return j.stats||[]})}
+  function load(){
+    $('err').textContent='';$('upd').textContent='Yükleniyor…';
+    Promise.all([
+      get('/stats/total').then(function(j){$('k-v').textContent=j.total!=null?j.total:'–';daily(j.stats||[])}),
+      list('locations','locations').then(function(s){$('k-c').textContent=s.filter(function(x){return x.id}).length}),
+      list('campaigns','campaigns'),
+      list('toprefs','toprefs',function(x){return x.name||'(doğrudan / bilinmiyor)'}),
+      list('languages','languages'),
+      list('sizes','sizes'),
+      list('systems','systems'),
+      get('/stats/hits?limit=100').then(function(j){
+        var h=j.hits||[];
+        var rd=h.filter(function(x){return /^read-/.test(x.path)});
+        bars('read',rd.map(function(x){return[SEC[x.path]||x.path.slice(5),cnt(x)]}).sort(function(a,b){return b[1]-a[1]}));
+        $('k-r').textContent=rd.reduce(function(a,x){return a+cnt(x)},0);
+        $('k-cv').textContent=h.filter(function(x){return /^cv-download/.test(x.path)}).reduce(function(a,x){return a+cnt(x)},0);
+        bars('pages',h.filter(function(x){return !/^read-/.test(x.path)}).map(function(x){return[PG[x.path]||x.title||x.path,cnt(x)]}).sort(function(a,b){return b[1]-a[1]}).slice(0,10));
+      })
+    ]).then(function(){$('upd').textContent='Son güncelleme: '+new Date().toLocaleString('tr-TR')+'. Kendi ziyaretleriniz sayılmaz.'})
+      .catch(function(e){
+        if(e.message==='auth'){try{localStorage.removeItem(KEY)}catch(_){};show();$('err').textContent='API anahtarı kabul edilmedi. Anahtarı ve “Read statistics” iznini kontrol edin.';}
+        else{$('err').textContent='Veriler alınamadı ('+e.message+'). Biraz sonra yenileyin.';$('upd').textContent='';}
+      });
+  }
+  function show(){var ok=!!tok();$('setup').hidden=ok;$('rep').hidden=!ok;$('out').hidden=!ok;if(ok)load();}
+  $('save').onclick=function(){var v=$('tok').value.trim();if(v.length<10){$('err').textContent='Anahtar eksik görünüyor.';return}try{localStorage.setItem(KEY,v)}catch(_){}show();};
+  $('out').onclick=function(){try{localStorage.removeItem(KEY)}catch(_){};show();};
+  document.querySelectorAll('[data-p]').forEach(function(b){b.onclick=function(){days=+b.dataset.p;document.querySelectorAll('[data-p]').forEach(function(x){x.classList.toggle('on',x===b)});if(tok())load();}});
+  show();
 })();
 </script>
 </body>
